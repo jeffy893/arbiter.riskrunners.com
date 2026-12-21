@@ -1,0 +1,4 @@
+# macOS
+.DS_Store
+# Client sessions and personal recordings
+sessions/

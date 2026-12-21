@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1f3d"/><stop offset="1" stop-color="#1d4468"/></linearGradient>
+<radialGradient id="bg" cx=".3" cy=".4" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f1f3"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g transform="translate(70 95) scale(0.84)"><rect width="512" height="512" rx="96" fill="url(#navy)"/>
+<g fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 96v300M176 396h160"/><path d="M120 164h272"/>
+<path d="M120 164l-56 130h112zM392 164l-56 130h112z" stroke="#2fb8a0"/>
+<path d="M64 294a56 28 0 0 0 112 0M336 294a56 28 0 0 0 112 0" stroke="#2fb8a0"/></g>
+<circle cx="256" cy="96" r="18" fill="#2fb8a0"/></g>
+<text x="560" y="230" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" letter-spacing="6" fill="#8a1c2b">RISK RUNNERS · ARBITER</text>
+<text x="560" y="320" font-family="Georgia,serif" font-weight="700" font-size="76" fill="#1b1f27">The Grand</text>
+<text x="560" y="405" font-family="Georgia,serif" font-weight="700" font-size="76" fill="#1b1f27">Arbiter</text>
+<text x="560" y="470" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">Law to code, simulated conflict,</text>
+<text x="560" y="512" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#5b6472">and a backtest across legal systems</text></svg>

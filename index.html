@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grand Arbiter: Research Agenda Model — Risk Runners</title>
+<meta name="description" content="How to build and test an arbitration system that turns law into code, simulates the two sides, and is backtested across legal systems. Seven interactive steps, all in your browser.">
+<meta name="author" content="Integral Mass">
+<meta name="theme-color" content="#0f1f3d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arbiter.riskrunners.com/">
+<meta property="og:title" content="The Grand Arbiter: Research Agenda Model">
+<meta property="og:description" content="Law to code, simulated conflict, and a backtest across legal systems. Seven interactive steps.">
+<meta property="og:image" content="https://arbiter.riskrunners.com/arbiter-logo.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Risk Runners: The Grand Arbiter. A balance scale on a navy square.">
+<meta property="og:site_name" content="Risk Runners Arbiter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://arbiter.riskrunners.com/">
+<meta name="twitter:title" content="The Grand Arbiter: Research Agenda Model">
+<meta name="twitter:description" content="Law to code, simulated conflict, and a backtest across legal systems. Seven interactive steps.">
+<meta name="twitter:image" content="https://arbiter.riskrunners.com/arbiter-logo.png">
+<meta name="twitter:image:alt" content="Risk Runners: The Grand Arbiter. A balance scale on a navy square.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Risk Runners Presents · Arbiter</div>
+    <h1>The Grand Arbiter: Research Agenda Model</h1>
+    <p class="sub">How we would build, and then test, a system that settles disputes out of court. Seven steps from a spoken account to a backtest across legal systems. Everything runs in your browser. Nothing is uploaded.</p>
+    <div class="banner"><strong>Read this first.</strong> This is a methodology and a set of toy models. Every number comes from synthetic data or placeholder assumptions. The rule in step 2 is fictional. Nothing here is legal advice, and nothing here predicts a real case. No pipeline code exists yet.</div>
+  </div>
+</header>
+<div class="sticky">
+<div class="paperbar"><div class="wrap"><span><span class="ttl">The method behind this site: <em>Grand Arbiter methodology context</em></span><span class="short">The method behind this site</span></span><span class="pl"><a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/.kiro/context.md" target="_blank" rel="noopener">Read the method</a></span></div></div>
+<nav class="tabs" id="tabs"><div class="wrap">
+  <button data-tab="t0" class="on">Overview</button>
+  <button data-tab="t1">1 · Frame the case</button>
+  <button data-tab="t2">2 · Law to code</button>
+  <button data-tab="t3">3 · Meaning space</button>
+  <button data-tab="t4">4 · Moves</button>
+  <button data-tab="t5">5 · Simulate</button>
+  <button data-tab="t6">6 · Backtest</button>
+  <button data-tab="t7">7 · Legal systems</button>
+  <button data-tab="t8">Limits</button>
+</div></nav>
+</div>
+<main class="wrap">
+
+<!-- OVERVIEW -->
+<section id="t0" class="tab on">
+  <h2>The idea in 30 seconds</h2>
+  <div class="flow"><span>Someone tells their story</span><i>→</i><span>Law becomes rules</span><i>→</i><span>Both sides are simulated</span><i>→</i><span>A settlement range comes back</span><i>→</i><span>Backtest against real cases</span></div>
+  <p>The <strong>Grand Arbiter</strong> would take a recorded account of a dispute, as in a Street Math session, and return a report: is this a valid case, what is each side's best alternative, and where would a fair settlement land. The goal is to settle out of court.</p>
+  <p>It combines five things that exist separately today: <strong>Catala</strong> (a language that turns statutes into code), <strong>predicate calculus</strong> for facts and standards, <strong>statecraft moves</strong> as the bounded set of things a prosecutor or defender can do, <strong>agent-based simulation</strong> borrowed from NetLogo models, and a <strong>meaning-space trace</strong> of how each side's story moves a listener (the <em>begin with the end in mind</em> idea).</p>
+  <blockquote class="pq">Isn't it nice when your friend says you have a valid case, no matter how petty it is?<cite>The guiding question, from the December 21, 2026 recording. Every report opens with it.</cite></blockquote>
+  <h3>Try it: is it a valid case?</h3>
+  <div class="callout plain"><b>In plain English</b>Score your own case 0 to 10 on three questions, as Street Math does. The total gives Pass, Pray or Pursue.</div>
+  <div class="panel grid">
+    <label>SENSE: does the legal logic hold?<div class="rng"><input type="range" id="z1" min="0" max="10" value="8"><output id="z1o">8</output></div></label>
+    <label>CENTS: do the numbers work after costs?<div class="rng"><input type="range" id="z2" min="0" max="10" value="7"><output id="z2o">7</output></div></label>
+    <label>SCENTS: does it feel fair and worth it?<div class="rng"><input type="range" id="z3" min="0" max="10" value="8"><output id="z3o">8</output></div></label>
+  </div>
+  <div id="zout"></div>
+  <p class="small">Thresholds are the Street Math ones: under 22 pass, 22 to 26 pray, over 26 pursue. The scores here are yours. The real pipeline would also compute them from the rule and simulation steps.</p>
+  <h2>What each step does</h2>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Step</th><th>What it answers</th><th>What you can do here</th></tr>
+    <tr><td><a href="#" data-go="t1">1 · Frame the case</a></td><td>What happened, to whom, for how much?</td><td>See the case frame and the three prompts.</td></tr>
+    <tr><td><a href="#" data-go="t2">2 · Law to code</a></td><td>Which rules apply?</td><td>Run a fictional late-fee statute with exceptions and see which rule won.</td></tr>
+    <tr><td><a href="#" data-go="t3">3 · Meaning space</a></td><td>How does each story move a listener?</td><td>Compare a straight shot with a corkscrew, an orthogonal veer and a step back.</td></tr>
+    <tr><td><a href="#" data-go="t4">4 · Moves</a></td><td>What can each side do?</td><td>Browse statecraft moves and their legal analogues.</td></tr>
+    <tr><td><a href="#" data-go="t5">5 · Simulate</a></td><td>What are the odds and the settlement range?</td><td>Run a Monte Carlo bargaining model.</td></tr>
+    <tr><td><a href="#" data-go="t6">6 · Backtest</a></td><td>Does it work?</td><td>Score forecasts by Brier score, calibration and jurisdiction.</td></tr>
+    <tr><td><a href="#" data-go="t7">7 · Legal systems</a></td><td>Does it travel?</td><td>See the order of expansion and the staged claims.</td></tr>
+  </table></div>
+  <div class="callout"><b>Where it came from</b>The idea is in an allegory, <a href="https://wiki.richards.systems/pages/The-Grand-Arbiter_78675969.html" target="_blank" rel="noopener noreferrer">The Grand Arbiter</a>: one character wants a single model that retrospectively predicts court cases from Sharia to Sanskrit to Mandarin to English. The other suggests running it like the fusion-reactor race: each country trains on its own legal system, then results are cross-compared.</div>
+</section>
+
+<!-- 1 FRAME -->
+<section id="t1" class="tab">
+  <h2>1 · Frame the case</h2>
+  <div class="callout plain"><b>In plain English</b>Someone talks for about twenty minutes. We turn that into a short list: who, what, when, how much, and what they want to happen.</div>
+  <p>The intake reuses the Street Math session: a short prep talk, the person speaks, a short debrief. The speaker is coached to do three things.</p>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Prompt</th><th>For a dispute</th></tr>
+    <tr><td>💲 Dollars</td><td>Say what was lost, what you want, and what a fight would cost you.</td></tr>
+    <tr><td>🎲 Probabilities</td><td>Say a number from 0 to 100 for "would I win?" and for each key claim.</td></tr>
+    <tr><td>🫀 3zen</td><td>Three reasons, each scored 0 to 10: sense (legal logic), cents (the math after costs), scents (gut and fairness).</td></tr>
+  </table></div>
+  <h3>The case frame</h3>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Field</th><th>What goes in it</th></tr>
+    <tr><td>Parties</td><td>Who, in what roles, with what relationship.</td></tr>
+    <tr><td>Timeline</td><td>Events with dates. These become the event stream for the simulation.</td></tr>
+    <tr><td>Claims and defenses</td><td>What each side asserts.</td></tr>
+    <tr><td>Amounts</td><td>Stakes, and the speaker's own cost estimate.</td></tr>
+    <tr><td>Evidence</td><td>What exists and who holds it.</td></tr>
+    <tr><td>Forum</td><td>Any contract clause, arbitration clause or insurance policy mentioned.</td></tr>
+    <tr><td>Jurisdiction</td><td>Stated, or inferred from place and subject.</td></tr>
+    <tr><td>The end in mind</td><td>What the speaker wants to be true when this is over. Every later step starts here.</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Inferred values</b>Speakers rarely give clean numbers. Anything the pipeline infers is badged <code>INFERRED</code> in the report, and imprecision caused by confidentiality is named as such, not as a flaw. This is the Street Math rule.</div>
+  <h3>Same machinery for the family charter</h3>
+  <p>The recording also ties this to the family charter: read each insurance policy's <strong>exclusions</strong> as rules, then write the family <strong>bylaws</strong> that keep behavior on the covered side. One party, no adversary, same pipeline. See the context file for the steps.</p>
+</section>
+
+<!-- 2 LAW TO CODE -->
+<section id="t2" class="tab">
+  <h2>2 · Law to code</h2>
+  <div class="callout plain"><b>In plain English</b>Statutes say "in general X, unless Y, unless Z". Catala is a language built for exactly that shape, so the rule can run as a program and be checked by a lawyer reading it.</div>
+  <p><a href="https://catala-lang.org" target="_blank" rel="noopener noreferrer">Catala</a> is a programming language for statutory law from Inria (Merigoux, Chataing and Protzenko, ICFP 2021). It uses default logic, so a general rule and its exceptions are written the way the statute states them. The idea of definition-under-conditions follows Sarah Lawsky's formalization of statutes. Check the current release for the back ends it compiles to before relying on one.</p>
+  <h3>What goes where</h3>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Layer</th><th>Holds</th><th>Form</th></tr>
+    <tr><td>Facts</td><td>Events and assertions from the transcript</td><td>Ground predicates with date and source</td></tr>
+    <tr><td>Rules</td><td>Statute, regulation, contract clause, policy exclusion</td><td>Catala scopes with exceptions</td></tr>
+    <tr><td>Standards</td><td>"Reasonable", "good faith", "foreseeable"</td><td>A predicate with a probability, never a hard yes or no</td></tr>
+    <tr><td>Precedent</td><td>Earlier decisions</td><td>Weighted: binding, persuasive or distinguishable</td></tr>
+  </table></div>
+  <div class="callout warn"><b>What Catala cannot do alone</b>It fits computable law: taxes, fees, deadlines, damages formulas. It does not settle open-textured standards, discretion, equity or witness credibility. Those stay as typed unknowns and are handled by the meaning-space and simulation steps.</div>
+  <p>Order matters. Per the recording, statutes are converted to code <em>first</em>, then loaded into a library per jurisdiction. Language-model help is used to draft that code for human review, not to read raw statutes as the decision step.</p>
+  <h3>Try it: a fictional late-fee rule</h3>
+  <p class="small">Illustrative only. This is not any real statute. R1 is the general case, R2 an exception, R3 an exception to the exception. A rule wins when it applies and nothing that applies overrides it. Two applicable rules with no priority between them are a conflict, which real rule bases must catch.</p>
+  <div class="panel grid">
+    <label>Monthly rent ($)<input id="r_rent" type="number" value="2000" min="0" step="50"></label>
+    <label>Days late<input id="r_days" type="number" value="3" min="0" step="1"></label>
+    <label>Fee cap ($)<input id="r_cap" type="number" value="75" min="0" step="5"></label>
+    <label class="chk"><input id="r_prior" type="checkbox"> Late payment in the last 12 months</label>
+  </div>
+  <div id="r_out"></div>
+  <div class="callout"><b>Reading this</b>With 3 days late and no prior late payment, R2 wins and the fee is zero. Tick the box and R3 removes the grace period. Push the days past 5 and R1 takes over. The cap then limits the result. The "trace" is the audit trail every report should carry.</div>
+</section>
+
+<!-- 3 MEANING SPACE -->
+<section id="t3" class="tab">
+  <h2>3 · Meaning space: the thread of intent</h2>
+  <div class="callout plain"><b>In plain English</b>A lawyer rarely walks straight to the point. They take a route that moves the jury, and the route says something about intent. We measure how long and how winding it is.</div>
+  <p>From the 2018 paper <em>Begin With The End In Mind</em>: each sentence is a vector in a meaning space, a passage is a thread of those vectors, and the sum is the shortest path from the starting intent to the stated end. The straight shot is the summary. A real argument deviates from it and returns. Two things differ between a sum and a path: the <em>sum</em> ignores order, the <em>listener's path</em> does not. A jury hears sentences in sequence.</p>
+  <div class="eqbox">S = v₁ + … + vₙ &nbsp;·&nbsp; Pₖ = v₁ + … + vₖ &nbsp;·&nbsp; tortuosity = Σ‖vₖ‖ ÷ ‖S‖ &nbsp;·&nbsp; deviationₖ = distance of Pₖ from the line 0→S</div>
+  <p>This demo uses three axes, <strong>logos, pathos and ethos</strong>. The paper used seven categories and the recording mentions semantic primes, so the axis choice is an open decision. Every thread below ends at the same stated end.</p>
+  <div class="panel grid">
+    <label>Thread shape<select id="m_kind"><option value="straight">Straight shot</option><option value="corkscrew" selected>Corkscrew</option><option value="orthogonal">Orthogonal veer</option><option value="stepback">Step back</option></select></label>
+    <label>Sentences<input id="m_n" type="number" value="14" min="4" max="40" step="1"></label>
+    <label>Veer strength<div class="rng"><input type="range" id="m_amp" min="0" max="2" step="0.1" value="1"><output id="m_ampo">1</output></div></label>
+  </div>
+  <div id="m_cards"></div>
+  <div class="chart" id="m_chart"></div>
+  <div id="m_tbl"></div>
+  <div class="callout"><b>Reading this</b>The horizontal axis is progress along the straight shot, from 0 to 100%. The vertical axis is how far the listener has been led sideways. The straight shot lies flat on zero. A high tortuosity is not bad. It is the price of the route, and the simulator should charge for it. The <em>orthogonal veer</em> pursues the same end by a different route. The <em>step back</em> retreats when the thread is heading somewhere undesirable.</div>
+  <div class="callout warn"><b>Open question</b>Whether tortuosity and veer class predict outcomes beyond the facts and rules is a hypothesis. Step 6 is how it would be tested.</div>
+</section>
+
+<!-- 4 MOVES -->
+<section id="t4" class="tab">
+  <h2>4 · Moves: statecraft, law and rhetoric</h2>
+  <div class="callout plain"><b>In plain English</b>Each side may only do things from a fixed menu. The menu is the vocabulary of statecraft, because what lawyers do to each other resembles what states do to each other.</div>
+  <p>The recording limits prosecution and defense techniques to the moves in the <a href="https://state.riskrunners.com" target="_blank" rel="noopener noreferrer">Statecraft</a> game. Those come from the IDEA and GDELT event codes, each with a Goldstein score from −10 (hostile) to +10 (cooperative). Classic rhetorical moves such as ad hominem or ad populum stay in as a second layer. Philosophically they differ: statecraft is what one party does to another, rhetoric is how the message persuades.</p>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Layer</th><th>Question</th><th>Vocabulary</th></tr>
+    <tr><td>Strategic</td><td>What does this party do to the other?</td><td>IDEA/GDELT codes with Goldstein score</td></tr>
+    <tr><td>Rhetorical</td><td>How is the message built?</td><td>Logos, pathos, ethos; named fallacies</td></tr>
+    <tr><td>Semantic</td><td>Where does it move the listener?</td><td>Vector in meaning space (step 3)</td></tr>
+  </table></div>
+  <h3>A first crosswalk (a hypothesis to calibrate, not a finding)</h3>
+  <div class="panel grid"><label>Filter<input id="mv_f" placeholder="e.g. threaten, discovery, offer"></label><label>Show<select id="mv_s"><option value="all">All moves</option><option value="coop">Cooperative (score above 0)</option><option value="conf">Confrontational (score below 0)</option></select></label></div>
+  <div class="tscroll"><table id="mv_t" class="compact"><thead><tr><th>Move</th><th>IDEA</th><th class="n">Goldstein</th><th>Legal analogue</th><th>Note</th></tr></thead><tbody id="mv_body"></tbody></table></div>
+  <div class="callout"><b>Reading this</b>The ladder runs from Yield and Agree at the top to Seize and Force at the bottom. Each move would also carry a dollar and time cost, be allowed only in some states of a case, and obey ethics rules. Some threats are barred or limited by professional rules that differ by state. The game's global tension meter becomes a <em>dispute temperature</em> that raises costs and lowers the chance of settling (used in step 5).</div>
+</section>
+
+<!-- 5 SIMULATE -->
+<section id="t5" class="tab">
+  <h2>5 · Simulate</h2>
+  <div class="callout plain"><b>In plain English</b>Run the dispute many times with dice. Out comes a range of outcomes for each side, and the range of settlements both would prefer to a trial.</div>
+  <h3>Pick 3 to 5 lenses per case</h3>
+  <p>As in Street Math, choose the ISO 31010 techniques that fit this case's independent parts, and repeat a technique when it is the best fit.</p>
+  <div class="tscroll"><table class="plain">
+    <tr><th>Part of the dispute</th><th>Technique</th></tr>
+    <tr><td>Uncertain outcome and damages</td><td>Monte Carlo (below)</td></tr>
+    <tr><td>Sequence of procedural choices</td><td>Decision tree</td></tr>
+    <tr><td>Two or more adversaries</td><td>Game theory</td></tr>
+    <tr><td>Where the dispute stands over time</td><td>Markov analysis</td></tr>
+    <tr><td>Causes, barriers, consequences</td><td>Ishikawa, bow tie</td></tr>
+    <tr><td>Which issues carry the value</td><td>Pareto</td></tr>
+    <tr><td>Fight or fold, net of fees</td><td>Cost/benefit analysis</td></tr>
+    <tr><td>Claims that affect each other</td><td>Cross impact</td></tr>
+    <tr><td>Insurance, caps, indemnities</td><td>Layers of protection (LOPA)</td></tr>
+  </table></div>
+  <h3>Agent-based models to borrow from</h3>
+  <p>The recording says to reuse the logic of NetLogo models and write the pipeline in Python. These models are in the NetLogo 6.4.0 sample library. The combat law the recording calls "Manchester's laws" is <strong>Lanchester's laws</strong>. They are not in the sample library, so they would be built from the equations.</p>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Model</th><th>Use in arbitration</th></tr>
+    <tr><td>Rebellion (Epstein)</td><td>Grievance against perceived risk decides who acts. Reads as willingness to litigate, and as many claimants against one authority.</td></tr>
+    <tr><td>Prisoner's Dilemma (four variants)</td><td>Settlement as cooperation, with reputation in repeated play.</td></tr>
+    <tr><td>Signaling Game</td><td>Costly signals and credible threats.</td></tr>
+    <tr><td>Voting, Ethnocentrism</td><td>Jury opinion dynamics and in-group bias.</td></tr>
+    <tr><td>Rumor Mill, Language Change</td><td>How a story spreads and drifts.</td></tr>
+    <tr><td>Lanchester (from equations)</td><td>Attrition of resources when both sides fund a fight.</td></tr>
+  </table></div>
+  <p class="small">The author's own colonial-wars NetLogo models (battle.riskrunners.com) already choreograph units along routes over a map. The same pattern, with timeline events in place of routes, would give a visual replay of a case.</p>
+  <h3>Try it: bargaining range by Monte Carlo</h3>
+  <div class="callout plain"><b>In plain English</b>If trial costs both of you money, a deal can beat trial for both. The width of that zone equals the two sides' costs added together.</div>
+  <div class="panel grid">
+    <label>Amount claimed ($)<input id="b_claim" type="number" value="100000" min="0" step="5000"></label>
+    <label>Chance plaintiff wins (0 to 1)<input id="b_p" type="number" value="0.6" min="0" max="1" step="0.05"></label>
+    <label>Plaintiff's cost ($)<input id="b_cp" type="number" value="15000" min="0" step="1000"></label>
+    <label>Defendant's cost ($)<input id="b_cd" type="number" value="20000" min="0" step="1000"></label>
+    <label>Award spread (0 to 1)<input id="b_sd" type="number" value="0.3" min="0" max="2" step="0.1"></label>
+    <label>Dispute temperature (0 to 100)<input id="b_t" type="number" value="0" min="0" max="100" step="10"></label>
+    <label>Runs<input id="b_n" type="number" value="5000" min="200" max="100000" step="500"></label>
+    <label>&nbsp;<button class="btn" id="b_run">Run</button></label>
+  </div>
+  <div id="b_cards"></div>
+  <div class="chart" id="b_chart"></div>
+  <div class="callout"><b>Reading this</b>The histogram shows the plaintiff's net result at trial: a block at the cost of losing, and a spread of awards if they win. The settlement zone runs from the plaintiff's expected net to the defendant's expected cost. Any payment inside it is better for both than trial. Raising the temperature scales both sides' costs and widens the zone. A real model would also let each side's probability differ and let the sides learn from each other's moves.</div>
+</section>
+
+<!-- 6 BACKTEST -->
+<section id="t6" class="tab">
+  <h2>6 · Backtest</h2>
+  <div class="callout plain"><b>In plain English</b>Before anyone trusts the system, ask it about cases whose outcomes are already known, using only what was known at the time, and keep score.</div>
+  <h3>The protocol</h3>
+  <ol>
+    <li><strong>Cut-off.</strong> Use only information available at a fixed stage of the case. Do not predict from the final opinion, which already contains the result.</li>
+    <li><strong>Split by time</strong> and keep the model's training cutoff earlier than the test cases. Write the predictions down before looking at outcomes.</li>
+    <li><strong>Beat the baselines:</strong> the base rate, a metadata-only model, a language model alone, the rules alone, and the speaker's own stated probability.</li>
+    <li><strong>Hold out whole legal systems.</strong> Train or tune on all but one jurisdiction, test on the one left out.</li>
+  </ol>
+  <h3>Try it: score a set of forecasts</h3>
+  <p class="small">One line per case: <code>jurisdiction,probability,outcome</code> where outcome is 1 if the claim succeeded and 0 if not. The default is random synthetic data, so its scores mean nothing. Paste your own forecasts to use it.</p>
+  <div class="panel"><textarea id="bt_data" rows="8" spellcheck="false"></textarea>
+    <div class="grid" style="margin-top:.6rem"><label><button class="btn" id="bt_run">Score</button></label><label><button class="btn" id="bt_sample" style="background:var(--accent2)">Load sample</button></label></div></div>
+  <div id="bt_msg"></div>
+  <div id="bt_cards"></div>
+  <div class="chart" id="bt_chart"></div>
+  <div id="bt_tbl"></div>
+  <div class="callout"><b>Reading this</b>Brier score is the mean squared gap between forecast and outcome, lower is better, 0.25 is a coin flip. Skill compares it with always forecasting the base rate. The calibration chart should sit on the diagonal: events forecast at 70% should happen about 70% of the time. In the table, the gap column is a held-out system's score minus the score of all the others. A large positive gap means it does worse there than elsewhere.</div>
+  <div class="callout warn"><b>Selection bias</b>Cases that reach judgment differ from those that settle, and settled cases rarely publish outcomes. A backtest on published decisions can look better than the system would in practice.</div>
+</section>
+
+<!-- 7 LEGAL SYSTEMS -->
+<section id="t7" class="tab">
+  <h2>7 · Legal systems</h2>
+  <div class="callout plain"><b>In plain English</b>Start with one kind of case in one U.S. jurisdiction. Prove it there. Then see whether it carries over to a system built on different foundations.</div>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Order</th><th>System</th><th>Catala fit</th><th>Note</th></tr>
+    <tr><td>1</td><td>U.S., one or two states</td><td>High for fees, tax, damages formulas. Low for tort standards.</td><td>Open case-law corpora first.</td></tr>
+    <tr><td>2</td><td>England and Wales, other common law</td><td>Medium</td><td>Case law dominates.</td></tr>
+    <tr><td>3</td><td>European civil law, French first</td><td>High</td><td>Catala began with French statutes.</td></tr>
+    <tr><td>4</td><td>Russian and Mandarin-language systems</td><td>Medium</td><td>Language and data access to be checked.</td></tr>
+    <tr><td>5</td><td>Sharia-based systems</td><td>Low to medium</td><td>Plural sources by school. Data varies widely.</td></tr>
+    <tr><td>6</td><td>Sanskrit-tradition (dharmasastra)</td><td>Research only</td><td>Historical texts.</td></tr>
+  </table></div>
+  <p class="small">This is an order of effort, not a claim that a usable corpus exists for each system. Availability and licensing must be checked first.</p>
+  <h3>A checklist per system</h3>
+  <p>The 2018 paper lists what a <em>system of precedence</em> needs. Each legal system would be described against it: a method to establish a clause thread, a method to change one, a hierarchy of authority, thresholds for how binding earlier threads are, an arena for competing arguments, random events that supply cases, insurance for errors and omissions, rules of exchange and chaining, and records of earlier use with identity management.</p>
+  <h3>Staged claims</h3>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Stage</th><th>Claim</th><th>Pass criterion (fixed before the run)</th></tr>
+    <tr><td>1</td><td>The rule layer reproduces computable outcomes</td><td>Exact match on test cases</td></tr>
+    <tr><td>2</td><td>Beats baselines on one case type in one U.S. jurisdiction</td><td>Lower Brier score, calibrated</td></tr>
+    <tr><td>3</td><td>Holds across case types</td><td>Same, per type</td></tr>
+    <tr><td>4</td><td>Transfers to a second legal system</td><td>Held-out gap under a set limit</td></tr>
+    <tr><td>5</td><td>Transfers to structurally different systems</td><td>Same</td></tr>
+  </table></div>
+  <div class="callout"><b>The fusion-race structure</b>Each country that can afford it trains on its own legal system and publishes results in a common format. A shared board reports calibration per system and how well each transfers to the others. A single model that predicts across all systems is the stretch goal, not the starting design.</div>
+</section>
+
+<!-- LIMITS -->
+<section id="t8" class="tab">
+  <h2>Limits and open questions</h2>
+  <div class="callout warn"><b>Not legal advice</b>Outputs are decision aids that estimate risk. A licensed attorney is needed for filings and representation. Rules on the unauthorized practice of law must be checked before this is offered as a service in any state.</div>
+  <ul>
+    <li><strong>Arbitration is consensual.</strong> The system can compute and recommend. It binds no one who has not agreed to be bound.</li>
+    <li><strong>Privacy.</strong> Dispute transcripts are sensitive. Process locally where possible and keep sessions out of version control.</li>
+    <li><strong>Fairness.</strong> Models trained on past outcomes copy past bias. Test across groups, report gaps, and never present a forecast as a moral verdict.</li>
+    <li><strong>Misuse.</strong> The same tool could coach someone to game a tribunal. The move set stays inside professional ethics rules.</li>
+    <li><strong>Honest uncertainty.</strong> Every number carries an interval. A hypothesis is "not yet false", never "true".</li>
+  </ul>
+  <h3>Decisions still open</h3>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Question</th><th>Working assumption</th></tr>
+    <tr><td>First jurisdiction and case type</td><td>One state, civil, contract or small-claims-sized disputes</td></tr>
+    <tr><td>Meaning-space axes: 3, 7, or the 65 semantic primes</td><td>Compute 3 and 7 and compare</td></tr>
+    <tr><td>Litigant attributes for the move budget</td><td>Cash, time, credibility, relationship, leverage</td></tr>
+    <tr><td>Source and license of the precedent corpus</td><td>Open U.S. case-law corpora</td></tr>
+    <tr><td>Who reviews rules before they count as reviewed</td><td>A licensed attorney or supervised law student</td></tr>
+    <tr><td>Local or hosted models</td><td>Local for transcripts</td></tr>
+  </table></div>
+</section>
+
+</main>
+<footer>
+    <div class="brand">RISK RUNNERS ARBITER</div>
+    <p>The Grand Arbiter: law to code, simulated conflict, and a backtest across legal systems</p>
+    <p style="margin-top: 8px;">A Risk Runners Project</p>
+    <div class="footer-links">
+        <a href="https://github.com/jeffy893/arbiter.riskrunners.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            Risk Runners Arbiter Codebase
+        </a>
+        <a href="https://jeffersonrichards.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4C1.07 0 0 1.07 0 2.4v11.2C0 14.93 1.07 16 2.4 16h11.2c1.33 0 2.4-1.07 2.4-2.4V2.4C16 1.07 14.93 0 13.6 0zM4.75 13.6H2.4V6h2.35v7.6zM3.58 5.03a1.36 1.36 0 110-2.72 1.36 1.36 0 010 2.72zM13.6 13.6h-2.35V9.92c0-.88-.02-2.01-1.23-2.01-1.23 0-1.42.96-1.42 1.95v3.74H6.25V6h2.26v1.04h.03c.31-.6 1.08-1.23 2.22-1.23 2.38 0 2.82 1.56 2.82 3.6v4.19z"/></svg>
+            Connect with the Founder
+        </a>
+        <a href="https://www.riskrunners.com" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 100 16A8 8 0 008 0zm5.3 4.7h-2.2c-.2-1-.6-1.9-1.1-2.6a6 6 0 013.3 2.6zM8 1.3c.7.8 1.2 1.9 1.5 3.4h-3C6.8 3.2 7.3 2.1 8 1.3zM1.5 9.3a6.4 6.4 0 010-2.6h2.6a13 13 0 000 2.6H1.5zm1.2 1.4h2.2c.2 1 .6 1.9 1.1 2.6a6 6 0 01-3.3-2.6zM4.9 4.7H2.7a6 6 0 013.3-2.6c-.5.7-.9 1.6-1.1 2.6zm3.1 10c-.7-.8-1.2-1.9-1.5-3.4h3c-.3 1.5-.8 2.6-1.5 3.4zm1.8-4.7H6.2a11.5 11.5 0 010-4h3.6a11.5 11.5 0 010 4zm.2 3.3c.5-.7.9-1.6 1.1-2.6h2.2a6 6 0 01-3.3 2.6zm1.4-4h2.6a6.4 6.4 0 000-2.6h-2.6a13 13 0 010 2.6z"/></svg>
+            Risk Runners Central Links
+        </a>
+    </div>
+    <div class="footer-compliance">Research tool built on synthetic data and placeholder assumptions. Not legal advice.</div>
+    <p style="margin-top: 18px;">&copy; Integral Mass</p>
+</footer>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
