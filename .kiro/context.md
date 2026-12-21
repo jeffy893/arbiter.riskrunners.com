@@ -231,7 +231,7 @@ Use the ISO 31010 techniques already taught at `street.riskrunners.com`, selecte
 | Bidding Market, Fruit Wars | Social Science / Economics | Pricing and contested resources |
 | Sugarscape (the author's own `sugarscapes` work) | See wiki | Resource and wealth dynamics |
 
-Two corrections to the transcript's recollection: (a) the combat law named as "Manchester's laws" is **Lanchester's laws** (attrition models for force strength). It is not in the sample library here, so implement from the equations or from community models, and note that Lanchester dynamics have already been applied to armed revolts in the research literature (arXiv 1106.4358). (b) Epstein's civil-violence model appears in the NetLogo library as **Rebellion**.
+Notes: (a) **Lanchester's laws** (attrition models for force strength) are not in the sample library here, so implement from the equations or from community models, and note that Lanchester dynamics have already been applied to armed revolts in the research literature (arXiv 1106.4358). (b) Epstein's civil-violence model is **Rebellion** in the NetLogo library.
 
 In-repo precedent: `battle.riskrunners.com/netlogo/*.nlogo` choreographs units along waypoints over a map backdrop with engagement flashes. The same pattern, waypoints replaced by case-timeline events and units replaced by parties, counsel, and the tribunal, gives a visual replay in the report.
 
@@ -361,7 +361,7 @@ Decisions the author should make before code. None has been decided in the sourc
 |---|---|---|
 | Q1 | Which U.S. jurisdiction and case type first? | One state, civil, contract or small-claims-sized disputes where rules are most algorithmic |
 | Q2 | Meaning space: 3 axes, 7 axes, or the 65 primes? | Compute in 7 (paper) and 3 (logos, pathos, ethos) and compare |
-| Q3 | Is LinguaLint the "lingualent" named in the transcript? | Yes. The transcript text says "lingual name"/"lingualent". The repo `02_lingualint-repo/lingualint` implements Wierzbicka's 65 semantic primes and warm/cold vectors, which matches the description |
+| Q3 | Is LinguaLint the semantic extractor? | Yes. The repo `02_lingualint-repo/lingualint` implements Wierzbicka's 65 semantic primes and warm/cold vectors, which matches the description |
 | Q4 | Litigant attributes for the move budget (replacing the game's Influence/Economy/Military/Stability/Reputation) | Cash, time, credibility, relationship, leverage |
 | Q5 | Where does the corpus of precedent threads come from, and under what license? | Open U.S. case-law corpora first |
 | Q6 | Who reviews Catala rules before they count as `REVIEWED`? | A licensed attorney or a law student under supervision |
