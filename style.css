@@ -195,3 +195,11 @@ pre.cc-cmd{background:#0f1f3d;color:#dfe7ef;border-radius:6px;padding:.7rem .9re
 .paperbar a.code:hover{background:#fff;border-color:#fff}
 @media(max-width:640px){.cc-title{font-size:1.2rem}.cc-links a{padding:.45rem .8rem}}
 @media(max-width:480px){.paperbar .wrap>span:first-child{display:none}.paperbar .pl{width:100%;justify-content:space-between}}
+
+/* ---------- footer prayer ---------- */
+footer .prayer{max-width:520px;margin:30px auto 6px;padding-top:24px;border-top:1px solid #1a1a2e}
+footer .prayer p{margin:.15rem 0}
+footer .pr-title{font:700 .78rem ui-monospace,Menlo,"Courier Prime",monospace;letter-spacing:3px;text-transform:uppercase;color:#8a8f99}
+footer .pr-sep{color:#2fb8a0;letter-spacing:.5em;margin:.9rem 0!important;font-size:.9rem}
+footer .pr-la p{font:italic 1rem/1.7 Georgia,"Times New Roman",serif;color:#c9ced6}
+footer .pr-en p{font:.9rem/1.7 Georgia,"Times New Roman",serif;color:#8a8f99}
