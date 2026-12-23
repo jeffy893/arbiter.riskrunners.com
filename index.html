@@ -33,11 +33,11 @@
     <div class="kicker">Risk Runners Presents · Arbiter</div>
     <h1>The Grand Arbiter: Research Agenda Model</h1>
     <p class="sub">How we would build, and then test, a system that settles disputes out of court. Seven steps from a spoken account to a backtest across legal systems. Everything runs in your browser. Nothing is uploaded.</p>
-    <div class="banner"><strong>Read this first.</strong> This is a methodology and a set of toy models. Every number comes from synthetic data or placeholder assumptions. The rule in step 2 is fictional. Nothing here is legal advice, and nothing here predicts a real case. No pipeline code exists yet.</div>
+    <div class="banner"><strong>Read this first.</strong> This is a methodology, a set of toy models, and a first open-source pipeline. Every number on this site comes from synthetic data or placeholder assumptions. The rule in step 2 is fictional. The pipeline's legal rules are a draft that no attorney has reviewed. Nothing here is legal advice, and nothing here predicts a real case.</div>
   </div>
 </header>
 <div class="sticky">
-<div class="paperbar"><div class="wrap"><span><span class="ttl">The method behind this site: <em>Grand Arbiter methodology context</em></span><span class="short">The method behind this site</span></span><span class="pl"><a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/.kiro/context.md" target="_blank" rel="noopener">Read the method</a><a href="Begin_With_The_End_In_Mind.pdf" target="_blank" rel="noopener"><span class="ttl">Read the paper (PDF)</span><span class="short">Paper (PDF)</span></a></span></div></div>
+<div class="paperbar"><div class="wrap"><span><span class="ttl">The method behind this site: <em>Grand Arbiter methodology context</em></span><span class="short">The method behind this site</span></span><span class="pl"><a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/.kiro/context.md" target="_blank" rel="noopener">Read the method</a><a href="Begin_With_The_End_In_Mind.pdf" target="_blank" rel="noopener"><span class="ttl">Read the paper (PDF)</span><span class="short">Paper (PDF)</span></a><a class="code" href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener"><span class="ttl">Pipeline code</span><span class="short">Code</span></a></span></div></div>
 <nav class="tabs" id="tabs"><div class="wrap">
   <button data-tab="t0" class="on">Overview</button>
   <button data-tab="t1">1 · Frame the case</button>
@@ -58,6 +58,23 @@
   <div class="flow"><span>Someone tells their story</span><i>→</i><span>Law becomes rules</span><i>→</i><span>Both sides are simulated</span><i>→</i><span>A settlement range comes back</span><i>→</i><span>Backtest against real cases</span></div>
   <p>The <strong>Grand Arbiter</strong> would take a recorded account of a dispute, as in a Street Math session, and return a report: is this a valid case, what is each side's best alternative, and where would a fair settlement land. The goal is to settle out of court.</p>
   <p>It combines five things that exist separately today: <strong>Catala</strong> (a language that turns statutes into code), <strong>predicate calculus</strong> for facts and standards, <strong>statecraft moves</strong> as the bounded set of things a prosecutor or defender can do, <strong>agent-based simulation</strong> borrowed from NetLogo models, and a <strong>meaning-space trace</strong> of how each side's story moves a listener (the <em>begin with the end in mind</em> idea).</p>
+  <a class="codecard" href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener noreferrer">
+    <span class="cc-kicker">Start here · open source</span>
+    <span class="cc-title">The Grand Arbiter pipeline</span>
+    <span class="cc-text">A working starting point: a case frame and a session transcript go in, an arbitration report and a set of rebuttal cards come out (HTML with embedded charts, and PDF). Federal Tort Claims Act rules first, written in Catala and checked against a Python mirror on every input combination.</span>
+    <span class="cc-path">github.com/jeffy893/arbiter.riskrunners.com/<b>pipeline</b> →</span>
+  </a>
+  <div class="cc-links">
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/README.md" target="_blank" rel="noopener noreferrer">README and quick start</a>
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/catala/ftca.catala_en" target="_blank" rel="noopener noreferrer">Catala rules (DRAFT)</a>
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline/arbiter" target="_blank" rel="noopener noreferrer">Python modules</a>
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline/examples/sample-case" target="_blank" rel="noopener noreferrer">Fictional sample case</a>
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/.kiro/context.md" target="_blank" rel="noopener noreferrer">Methodology context</a>
+  </div>
+  <pre class="cc-cmd">git clone https://github.com/jeffy893/arbiter.riskrunners.com.git
+cd arbiter.riskrunners.com
+python3 pipeline/run.py --frame pipeline/examples/sample-case/case-frame.json --out /tmp/sample</pre>
+  <p class="small">Requires Python 3.9+, numpy, matplotlib, and weasyprint for PDFs. Keep real transcripts and case frames in a private folder and point the pipeline at it; outputs are written there, never into this repo.</p>
   <blockquote class="pq">Isn't it nice when your friend says you have a valid case, no matter how petty it is?<cite>The guiding question, from the December 21, 2026 recording. Every report opens with it.</cite></blockquote>
   <h3>Try it: is it a valid case?</h3>
   <div class="callout plain"><b>In plain English</b>Score your own case 0 to 10 on three questions, as Street Math does. The total gives Pass, Pray or Pursue.</div>
@@ -78,6 +95,7 @@
     <tr><td><a href="#" data-go="t5">5 · Simulate</a></td><td>What are the odds and the settlement range?</td><td>Run a Monte Carlo bargaining model.</td></tr>
     <tr><td><a href="#" data-go="t6">6 · Backtest</a></td><td>Does it work?</td><td>Score forecasts by Brier score, calibration and jurisdiction.</td></tr>
     <tr><td><a href="#" data-go="t7">7 · Legal systems</a></td><td>Does it travel?</td><td>See the order of expansion and the staged claims.</td></tr>
+    <tr><td><a href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener noreferrer">Pipeline code</a></td><td>Can I run it?</td><td>Steps 1 to 5 as an open-source Python and Catala pipeline that produces the report.</td></tr>
   </table></div>
   <div class="callout"><b>Where it came from</b>The idea is in an allegory, <a href="https://wiki.richards.systems/pages/The-Grand-Arbiter_78675969.html" target="_blank" rel="noopener noreferrer">The Grand Arbiter</a>: one character wants a single model that retrospectively predicts court cases from Sharia to Sanskrit to Mandarin to English. The other suggests running it like the fusion-reactor race: each country trains on its own legal system, then results are cross-compared.</div>
 </section>

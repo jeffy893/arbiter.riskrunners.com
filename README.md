@@ -5,6 +5,9 @@ Methodology and interactive companion for a proposed arbitration system: law to 
 
 Status: methodology and a first pipeline for Federal Tort Claims Act cases (`pipeline/`, see `pipeline/README.md`). Case data stays in private folders; only the pipeline and a fictional sample are public.
 
+## Start here: the pipeline
+The open-source pipeline in [`pipeline/`](pipeline/) is the starting point for the Grand Arbiter. See [`pipeline/README.md`](pipeline/README.md).
+
 ## Run it
 Open `index.html` in a browser. No build step, no server, no external library. Nothing is uploaded. Run `node test.js` to check the core code.
 
