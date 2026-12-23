@@ -146,9 +146,20 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
     A("</table>")
 
     if prov:
+        ehc = frame.get("_event_horizon", {})
+        ehm = ehc.get("meta", {})
+        A('<h2 class="page-break">2b · The risks laid out earlier: the Event Horizon</h2>')
+        A("<p>Before this case reached the rules and the simulation, its incident and risk factors were mapped in an Event Horizon session%s. "
+          "That earlier analysis is the context for everything below: it supplies the chance of proving breach, the chance of proving causation, "
+          "and the damages model. Those inputs are tagged <span class='eh-tag'>EVENT HORIZON</span> wherever they appear, and the rest stay "
+          "<span class='inferred'>INFERRED</span>.</p>" % ((" (%s)" % E(ehm["session_date"])) if ehm.get("session_date") else ""))
+        for t in ehc.get("used", []):
+            png = os.path.join(out_dir, "images", t["png"]) if t.get("png") else None
+            if png and os.path.exists(png) and t["type"] in ("bow_tie", "markov"):
+                cap = {"bow_tie": "The barriers that should have held. Failed required barriers set the chance of proving breach.",
+                       "markov": "As things went (left) and with the controls working (right). The difference sets the chance of proving causation."}[t["type"]]
+                A(chart(png, t["spec"].get("title", t["type"]), cap))
         A('<h3>What the Event Horizon report contributed</h3>')
-        A("<p>This arbitration report reads the client's Event Horizon report. The inputs below come from that analysis of the incident and its "
-          "risk factors, not from the analyst's guess, and are tagged <span class='eh-tag'>EVENT HORIZON</span> wherever they appear.</p>")
         A("<table><tr><th style='width:20%'>Input</th><th style='width:14%' class='n'>Value</th><th style='width:22%'>From</th><th>How</th></tr>")
         for p in frame["_provenance"]:
             val = money(p["new"]) if p["key"] == "damages" else pct(p["new"])

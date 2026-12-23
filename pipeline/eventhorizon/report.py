@@ -169,7 +169,8 @@ def export(frame, computed, path):
     out = {"meta": frame["meta"], "techniques": {}}
     for c in computed:
         res = {k: v for k, v in c["results"].items() if not k.startswith("_")}
-        out["techniques"][c["id"]] = {"type": c["type"], "results": res, "spec": c["spec"]}
+        out["techniques"][c["id"]] = {"type": c["type"], "results": res, "spec": c["spec"],
+                                      "png": os.path.basename(c["png"]) if c["png"] else None}
     with open(path, "w") as fh:
         json.dump(out, fh, indent=2, default=float)
     return path

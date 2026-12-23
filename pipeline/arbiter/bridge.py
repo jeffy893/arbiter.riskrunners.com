@@ -108,5 +108,10 @@ def apply(frame, eh):
                      "how": "The Monte Carlo components (%s) are the damages model. Their median total is %s."
                             % (", ".join(c["name"] for c in comps), "${:,.0f}".format(t["results"]["p50"])),
                      "source": t["spec"].get("title", "Monte Carlo")})
+    used = []
+    for name in ("breach_proof", "causation", "damages"):
+        if name in link and link[name]["technique"] not in used:
+            used.append(link[name]["technique"])
+    f["_event_horizon"] = {"meta": eh.get("meta", {}), "used": [dict(tech[k], id=k) for k in used]}
     f["_provenance"] = prov
     return f, prov
