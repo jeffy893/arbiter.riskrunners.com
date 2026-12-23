@@ -1,6 +1,8 @@
 # Grand Arbiter: Methodology Context
 
-Status: methodology plus a first pipeline (`pipeline/`, section 12). This file is the reference to load before extending the pipeline or adding an arbitration report to `value.integralmass.com`.
+Status: methodology plus a working pipeline with two reports, the Event Horizon report and the Arbitration report (`pipeline/`, section 12). Load this file before running a session, writing a frame, or extending the pipeline.
+
+**For an AI assistant:** read this file, then `pipeline/README.md` and `pipeline/QUESTIONS.md`. If `.kiro/local.md` exists, read it too: it holds the operator's private paths (where transcripts live, which logo to use) and is never committed.
 
 Origin: voice transcript `2026-12-21_Grand-Arbiter.txt` (this folder). Allegory: "The Grand Arbiter", 2025-12-06 (wiki.richards.systems).
 
@@ -13,7 +15,7 @@ The **Grand Arbiter** is a proposed system that takes a person's account of a di
 Scope decisions from the transcript:
 
 - U.S. law first. The long-run test spans legal systems (Sharia, Sanskrit-tradition, Mandarin-language, Russian, European, English common law).
-- Output is a new report type in the existing event-horizon pipeline: record speech, hear the scenarios, produce an all-inclusive HTML report. Same family as `value.integralmass.com`.
+- Output is a new report type beside the Event Horizon report: record speech, hear the scenarios, produce an all-inclusive HTML report. Both reports are in `pipeline/`.
 - This phase produces the methodology and a website. Code comes later.
 
 **Guiding question** (from the transcript, keep it on every report):
@@ -34,15 +36,15 @@ The transcript links this to systematizing the family charter: derive bylaws fro
 |---|---|---|
 | Transcript | `arbiter.riskrunners.com/2026-12-21_Grand-Arbiter.txt` | Requirements |
 | Philosophy paper | `arbiter.riskrunners.com/Begin_With_The_End_In_Mind.pdf` (2018, 44 pp.) and machine-readable `Begin_With_The_End_In_Mind.txt` | Thread of Intent, meaning space, system of precedence |
-| Event horizon method | `value.integralmass.com/.kiro/context.md` | Intake, 3 prompts, 3zen, technique selection, report rules |
+| Event horizon method | Section 15 of this file; `pipeline/eventhorizon/` | Intake, 3 prompts, 3zen, technique selection, report rules |
 | ISO 31010 screenplays | `street.riskrunners.com` (`screenplay_*.html`) | Technique library |
 | Statecraft game | `state.riskrunners.com` (`js/moves.js`, `GAME_DESIGN.md`, `data/IDEA_*.csv`, `data/GDELT_*.csv`, `data/ISO_RISK_DATA_MODEL/`) | Move vocabulary, Goldstein scores, event codes |
-| NetLogo work | `battle.riskrunners.com/netlogo/*.nlogo`, `west_point_battle_reenactment_context.md` | Existing agent-based pattern (waypoints, engagements) |
+| NetLogo work | The author's NetLogo battle-reenactment models | Existing agent-based pattern (waypoints, engagements) |
 | Report templates | `ai.riskrunners.com`, `health.riskrunners.com` | Website layout, mobile rules |
-| Allegory | `wiki.richards.systems/pages/The-Grand-Arbiter_78675969.html` | Test design (competitive cross-comparison) |
-| Predicate calculus | `wiki.richards.systems/pages/Predicate-Calculus-for-Responsibility-Index_94044161.html` | Formal rule style, diligence/negligence predicates |
-| Family charter | `wiki.richards.systems/pages/2025-10-12-Family-Charter_160497665.html` | Charter mode |
-| Semantic engine | `02_lingualint-repo/lingualint` | NSM semantic primes, event codes, sentiment vectors (see 9.1) |
+| Allegory | https://wiki.richards.systems/pages/The-Grand-Arbiter_78675969.html | Test design (competitive cross-comparison) |
+| Predicate calculus | https://wiki.richards.systems/pages/Predicate-Calculus-for-Responsibility-Index_94044161.html | Formal rule style, diligence/negligence predicates |
+| Family charter | https://wiki.richards.systems/pages/2025-10-12-Family-Charter_160497665.html | Charter mode |
+| Semantic engine | https://github.com/jeffy893/lingualint | NSM semantic primes, event codes, sentiment vectors (see 9.1) |
 | Catala | https://catala-lang.org, https://github.com/CatalaLang/catala | Law to code |
 | Book of Job | KJV (public domain), especially chapters 2, 9, 13, 38, 39 and 42 | The friends' council, the daysman, the limits of what any arbiter knows (section 14) |
 
@@ -239,7 +241,7 @@ Use the ISO 31010 techniques already taught at `street.riskrunners.com`, selecte
 
 Notes: (a) **Lanchester's laws** (attrition models for force strength) are not in the sample library here, so implement from the equations or from community models, and note that Lanchester dynamics have already been applied to armed revolts in the research literature (arXiv 1106.4358). (b) Epstein's civil-violence model is **Rebellion** in the NetLogo library.
 
-In-repo precedent: `battle.riskrunners.com/netlogo/*.nlogo` choreographs units along waypoints over a map backdrop with engagement flashes. The same pattern, waypoints replaced by case-timeline events and units replaced by parties, counsel, and the tribunal, gives a visual replay in the report.
+Precedent: the author's NetLogo battle-reenactment models choreograph units along waypoints over a map backdrop with engagement flashes. The same pattern, waypoints replaced by case-timeline events and units replaced by parties, counsel, and the tribunal, gives a visual replay in the report.
 
 **Jury and judge model.** A tribunal agent holds a position in meaning space, a legal-rule evaluator (P2), and susceptibilities on logos, pathos, ethos. A move shifts the tribunal's position by the vector P3 assigns. The decision rule is: apply the rules (P2), then resolve the typed unknowns using the position. This is where "what it takes to move the jury differs from the straight logical" becomes testable.
 
@@ -370,7 +372,7 @@ Decisions the author should make before code. None has been decided in the sourc
 |---|---|---|
 | Q1 | Which U.S. jurisdiction and case type first? | One state, civil, contract or small-claims-sized disputes where rules are most algorithmic |
 | Q2 | Meaning space: 3 axes, 7 axes, or the 65 primes? | Compute in 7 (paper) and 3 (logos, pathos, ethos) and compare |
-| Q3 | Is LinguaLint the semantic extractor? | Yes. The repo `02_lingualint-repo/lingualint` implements Wierzbicka's 65 semantic primes and warm/cold vectors, which matches the description |
+| Q3 | Is LinguaLint the semantic extractor? | Yes. LinguaLint (https://github.com/jeffy893/lingualint) implements Wierzbicka's 65 semantic primes and warm/cold vectors, which matches the description |
 | Q4 | Litigant attributes for the move budget (replacing the game's Influence/Economy/Military/Stability/Reputation) | Cash, time, credibility, relationship, leverage |
 | Q5 | Where does the corpus of precedent threads come from, and under what license? | Open U.S. case-law corpora first |
 | Q6 | Who reviews Catala rules before they count as `REVIEWED`? | A licensed attorney or a law student under supervision |
@@ -380,7 +382,7 @@ Decisions the author should make before code. None has been decided in the sourc
 
 ### 9.1 LinguaLint as the semantic extractor
 
-`02_lingualint-repo/lingualint` is described as lightweight NLP middleware: subject extraction, Wierzbicka's 65 NSM primes, warm/cold sentiment vectors, Zipf-law frequency, event-code extraction, Responsibility Futures analysis, D3 visualizations, and support for 20+ languages. For the Grand Arbiter it supplies the per-sentence vectors in P3, the event codes for P4, and a multilingual path for P5 in non-English systems. Verify the multilingual claim per language before relying on it.
+LinguaLint is described as lightweight NLP middleware: subject extraction, Wierzbicka's 65 NSM primes, warm/cold sentiment vectors, Zipf-law frequency, event-code extraction, Responsibility Futures analysis, D3 visualizations, and support for 20+ languages. For the Grand Arbiter it supplies the per-sentence vectors in P3, the event codes for P4, and a multilingual path for P5 in non-English systems. Verify the multilingual claim per language before relying on it.
 
 ---
 
@@ -393,7 +395,7 @@ Decisions the author should make before code. None has been decided in the sourc
 | 2 | P3 extractor on 30 or more transcripts, thread metrics | Metrics stable across annotators |
 | 3 | Move-set simulator in Python (Monte Carlo and two or three ABM-derived models) | Reproduces a known settlement pattern on synthetic cases |
 | 4 | Backtest harness with baselines and leave-one-jurisdiction-out | Pre-registered run completes |
-| 5 | Arbitration report added to `value.integralmass.com` | One real, consenting pilot with friends |
+| 5 | Event Horizon and Arbitration reports run end to end from one session | One real, consenting pilot with friends (done for a one-party, rehearsed intake) |
 | 6 | Second legal system | Held-out calibration reported |
 
 Rule of thumb for each phase: write the pass criterion first, then build.
@@ -402,7 +404,7 @@ Rule of thumb for each phase: write the pass criterion first, then build.
 
 ## 11. Report and site style rules (carry-over)
 
-- Report styling follows `value.integralmass.com/.kiro/context.md`: light, warm palette, no content overflow, base64 images, links with `target="_blank" rel="noopener noreferrer"`, `INFERRED` badges, signature block.
+- Report styling (in `pipeline/reportkit/kit.py`): light, warm palette, no content overflow, base64 images, links with `target="_blank" rel="noopener noreferrer"`, `INFERRED` badges, signature block.
 - Website styling follows `ai.riskrunners.com` and `health.riskrunners.com`: one `index.html`, `style.css`, `js/core.js` (no DOM), `js/ui.js`, `test.js`, 16-pixel inputs on phones, tables that scroll with a frozen first column, tabs in one swipeable row, Open Graph card, CNAME for GitHub Pages, AGPL-3.0.
 - Every number on the site is synthetic or a placeholder, and the banner says so.
 
@@ -412,12 +414,12 @@ Rule of thumb for each phase: write the pass criterion first, then build.
 
 `pipeline/` implements P1 to P7 for Federal Tort Claims Act cases. See `pipeline/README.md` for commands.
 
-**Privacy rule.** The pipeline is public; sessions are not. A case lives in a private folder (for clients, `value.integralmass.com/<client>/<topic>/`) holding the transcript and a `case-frame.json`. Run `pipeline/run.py --frame <that file>`; outputs are written to the same private folder. Never copy a transcript or frame into this repo. `pipeline/examples/sample-case/` is fictional.
+**Privacy rule.** The pipeline is public; sessions are not. A case lives in a private folder outside this repo, holding the transcript and its frames. Point the pipeline at that folder; outputs are written there. Never copy a transcript or frame into this repo (`.gitignore` blocks frames by name). `pipeline/examples/sample-case/` is fictional. Operator-specific paths belong in the ignored `.kiro/local.md` (template: `.kiro/local.example.md`).
 
 **Per-session steps.**
-1. Put the transcript in the client's private folder.
-2. Write `case-frame.json` from the transcript (and any prior Event Horizon report): parties, timeline, end in mind, counts with typed-unknown probabilities, damages model, costs, anticipated defense moves (statecraft move names from `arbiter/moves.py`), insurance or coverage test, open questions. Mark stated values; everything else renders `INFERRED`.
-3. Run the pipeline with the client logo. Review the PDF pages for layout.
+1. Ask the questions in `pipeline/QUESTIONS.md` while the person talks. Put the transcript in the case's private folder.
+2. Write `event-horizon.json` (section 15), then `case-frame.json` from the transcript and the Event Horizon results: parties, timeline, end in mind, counts with typed-unknown probabilities, damages model, costs, anticipated defense moves (statecraft move names from `arbiter/moves.py`), insurance or coverage test, open questions. Mark stated values; everything else renders `INFERRED`.
+3. Run `pipeline/run_all.py --dir <case folder>` (or each report on its own). Review the PDF pages for layout.
 4. Re-run after editing the frame; the run is deterministic for a given seed.
 
 **Rules.** `pipeline/catala/ftca.catala_en` is the rule text; `arbiter/rules_ftca.py` mirrors it and `tests/test_catala_conformance.py` checks they agree on every input combination. Overrides are transitive, matching Catala's exception trees. New jurisdictions or statutes get a new Catala file, a mirror module and a conformance test.
@@ -549,3 +551,64 @@ Design rules that follow:
 - Every report states what the model cannot know, next to what it computed.
 - Calibration against real outcomes (section 7) is the only way to earn confidence in the stochastic layer. Until then, the layer is a structured guess.
 - The goal is not to answer from the whirlwind. It is to sit with a friend, order the cause, and know the limits of what anyone in the room can know.
+
+---
+
+## 15. The Event Horizon report: risk factors first
+
+The Grand Arbiter has two services, and they run in order.
+
+1. **Event Horizon report.** A person describes a decision point (an *event horizon*) and the risk factors around it. The analyst applies 3 to 5 ISO 31010 and Street-Fighting Mathematics techniques, chosen for this case, and the pipeline computes them. Anyone can use this, with or without a dispute.
+2. **Arbitration report.** When the event horizon is a dispute, the arbitration report applies the rules, simulates the two sides and computes a settlement zone. It reads the Event Horizon results for its breach, causation and damages inputs.
+
+### 15.1 Why the Event Horizon comes first
+
+An arbitration needs probabilities for the open questions in each claim: was the duty breached, did the breach cause the harm, what is the harm worth. A conversation about the dispute rarely supplies them (section 13). The analysis that does is the one done on the *incident*: which barriers should have held and did not, how the situation moved from bad to worse, what it cost. That analysis is the Event Horizon report. A party who arrives well prepared has usually done this work already, with friends, a paralegal or an AI assistant. A party who has not needs the Event Horizon session first. Either way the arbitration depends on it.
+
+### 15.2 Session and prompts
+
+The session is about 30 minutes: 5 minutes of prep, about 20 minutes of the person speaking, 5 minutes of debrief. The person is coached on three prompts:
+
+| Prompt | Ask for |
+|---|---|
+| 💲 Dollars | Amounts out loud: what it cost, what is wanted, what a fight would cost |
+| 🎲 Probabilities | A number from 0 to 100, said and moved past |
+| 🫀 3zen | Three reasons, 0 to 10 each: SENSE (logic), CENTS (the math), SCENTS (gut). Under 22 pass, 22 to 26 pray, over 26 pursue |
+
+Sessions are organic. When the person does not give a number, the analyst infers one and the report badges it `INFERRED`. Imprecision caused by confidentiality is named as such, not as a flaw.
+
+### 15.3 Choosing techniques
+
+Pick the 3 to 5 techniques that light up the most independent parts of this person's situation. Repeat a technique across clients when it is the best fit; the goal is the right lens, not novelty. Each technique has a teaching screenplay at https://street.riskrunners.com.
+
+| Kind of question | Technique | `type` in the frame |
+|---|---|---|
+| An incident with causes, barriers and consequences | Bow tie | `bow_tie` |
+| Sequential choices with uncertain outcomes | Decision tree | `decision_tree` |
+| A distribution instead of one estimate | Monte Carlo | `monte_carlo` |
+| States that change over time | Markov | `markov` |
+| Independent layers of protection | LOPA | `lopa` |
+| Root causes in categories | Ishikawa (fishbone) | `ishikawa` |
+| The vital few among many problems | Pareto | `pareto` |
+| Options compared by present value | Cost/benefit | `cba` |
+| Events that change each other's odds | Cross impact | `cross_impact` |
+| Competing or cooperating players | Game theory | `game_theory` |
+| Street-Fighting Mathematics (dimensions, easy cases, lumping, pictorial proofs, the big part, analogy) or a special topic | Narrative section | `narrative` |
+
+### 15.4 The frame
+
+`event-horizon.json` holds `meta`, `intake`, `event_horizon` (decision, core tension, end in mind), `facts` (each with a source tag), `zen`, and `techniques`: one spec per technique, with a `why` (why this lens), the inputs, and an optional `finding` sentence that can quote computed values (`{p50_money}`, `{attributable_fraction_pct}`). Then optional `considered_not_used`, `not_captured`, `references` (for example tax strategies), `actions`, `open_questions` and `next`. The fictional sample in `pipeline/examples/sample-case/` shows every field.
+
+### 15.5 How it feeds the arbitration
+
+The arbitration frame's `event_horizon_link` names which Event Horizon technique supplies which input. The formulas are in `pipeline/arbiter/bridge.py` and are printed in the arbitration report's "What the Event Horizon report contributed" table:
+
+- **Breach proven**, from the bow tie: required barriers that failed, each weighted by its evidence (document 0.9, stated 0.6, inferred 0.35), with a correlation discount because failures share causes.
+- **Causation proven**, from a Markov model run twice, as things went and with the controls working: the share of the harm the failed controls account for, times the share of the claimed harm that runs through the modeled pathway.
+- **Damages**, from the Monte Carlo: its components become the arbitration damages model unchanged.
+
+Inputs that come from the Event Horizon are tagged `EVENT HORIZON` in the arbitration report; the rest stay `INFERRED`. In practice the analyst tends to under-weight documented barrier failures when guessing, so linking the Event Horizon can move the estimated chance of liability substantially. Compare the two runs, with and without the link, for every case.
+
+### 15.6 Report style
+
+Light, warm palette; logo at the top; signature block at the bottom; text wraps, nothing bleeds off the page; all links open a new tab; every image embedded as base64 so the HTML stands alone; PDF printed by weasyprint. The shared CSS and helpers are in `pipeline/reportkit/kit.py`.

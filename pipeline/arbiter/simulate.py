@@ -12,6 +12,8 @@ Every probability is a placeholder unless the case frame marks it stated.
 """
 import numpy as np
 
+from reportkit import dist
+
 from .rules_ftca import INPUT_LABELS, INPUTS
 
 
@@ -38,6 +40,12 @@ def tri(rng, abc, n):
 
 
 def damages(rng, dm, years, n):
+    """Damages if liable. Either a list of named components (dist specs, as written by an Event Horizon
+    Monte Carlo) or the built-in earnings + care + non-economic model."""
+    if dm.get("components"):
+        out = {c["name"]: dist.sample(c["dist"], rng, n) for c in dm["components"]}
+        out["total"] = sum(out.values())
+        return out
     monthly = np.clip(rng.normal(dm["monthly_income_mean"], dm["monthly_income_sd"], n), 600, 1600)
     part = rng.uniform(dm["participation_low"], dm["participation_high"], n)
     col = rng.uniform(dm["col_low"], dm["col_high"], n)

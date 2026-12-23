@@ -15,10 +15,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from arbiter import charts, meaning, report, simulate  # noqa: E402
+from arbiter import bridge, charts, meaning, report, simulate  # noqa: E402
+from reportkit import kit  # noqa: E402
 
-PREPARED_BY = {"name": "Jefferson Richards", "org": "Integral Mass — a division of Richards Plus LLC",
-               "email": "jefferson@richards.plus"}
+
 
 
 def thread_reading(m, end_angle, speaker, end_vec):
@@ -61,6 +61,11 @@ def main(argv=None):
     os.makedirs(img_dir, exist_ok=True)
     with open(frame_path) as fh:
         frame = json.load(fh)
+    eh = bridge.load(frame, base)
+    frame, provenance = bridge.apply(frame, eh)
+    for p in provenance:
+        print("from Event Horizon: %s -> %s" % (p["key"], p["how"]))
+    PREPARED_BY = kit.prepared_by(frame["meta"])
 
     # P3 meaning space
     tr = frame["transcript"]

@@ -9,7 +9,14 @@
     "speaker": "Alex Doe",
     "seed": 7
   },
-  "transcript": {"path": "transcript.txt", "speakers": ["Interviewer", "Alex Doe"], "client_speaker": "Alex Doe"},
+  "transcript": {
+    "path": "transcript.txt",
+    "speakers": [
+      "Interviewer",
+      "Alex Doe"
+    ],
+    "client_speaker": "Alex Doe"
+  },
   "jurisdiction": {
     "forum": "U.S. District Court (fictional district)",
     "circuit": "(fictional)",
@@ -18,71 +25,253 @@
     "stated": false
   },
   "parties": [
-    {"name": "Alex Doe", "role": "Plaintiff", "note": "Fictional volunteer."},
-    {"name": "United States of America", "role": "Defendant", "note": "The only proper FTCA defendant (28 U.S.C. 2679)."},
-    {"name": "Site manager", "role": "Agency employee (witness)", "note": "Received the written hazard reports."}
+    {
+      "name": "Alex Doe",
+      "role": "Plaintiff",
+      "note": "Fictional volunteer."
+    },
+    {
+      "name": "United States of America",
+      "role": "Defendant",
+      "note": "The only proper FTCA defendant (28 U.S.C. 2679)."
+    },
+    {
+      "name": "Site manager",
+      "role": "Agency employee (witness)",
+      "note": "Received the written hazard reports."
+    }
   ],
   "timeline": [
-    {"when": "Week 1", "what": "Doe reports a loose glass panel in writing.", "source": "transcript"},
-    {"when": "Week 2", "what": "Second written report; the maintenance log records it.", "source": "transcript"},
-    {"when": "Week 5", "what": "The panel falls and cuts Doe's hand; surgery follows.", "source": "transcript"},
-    {"when": "Later", "what": "Administrative claim for $90,000 filed and denied.", "source": "transcript"},
-    {"when": "After the claim", "what": "Manager writes in the volunteer file that Doe was careless.", "source": "transcript", "open": true}
+    {
+      "when": "Week 1",
+      "what": "Doe reports a loose glass panel in writing.",
+      "source": "transcript"
+    },
+    {
+      "when": "Week 2",
+      "what": "Second written report; the maintenance log records it.",
+      "source": "transcript"
+    },
+    {
+      "when": "Week 5",
+      "what": "The panel falls and cuts Doe's hand; surgery follows.",
+      "source": "transcript"
+    },
+    {
+      "when": "Later",
+      "what": "Administrative claim for $90,000 filed and denied.",
+      "source": "transcript"
+    },
+    {
+      "when": "After the claim",
+      "what": "Manager writes in the volunteer file that Doe was careless.",
+      "source": "transcript",
+      "open": true
+    }
   ],
   "end_in_mind": {
     "statement": "Places that invite the public should fix hazards they already know about. People should be safe where they are invited to help.",
     "stated": true,
     "secondary": "Recover the surgery cost and the lost months."
   },
-  "amounts": {"demand": 90000, "demand_stated": true, "sum_certain_sf95": 90000, "monthly_income": 3000, "horizon_years": 1},
+  "amounts": {
+    "demand": 90000,
+    "demand_stated": true,
+    "sum_certain_sf95": 90000,
+    "monthly_income": 3000,
+    "horizon_years": 1
+  },
   "damages_model": {
-    "monthly_income_mean": 3000, "monthly_income_sd": 200,
-    "participation_low": 0.3, "participation_high": 0.4,
-    "col_low": 0.0, "col_high": 0.0,
-    "care_monthly_tri": [500, 1500, 3000],
-    "care_growth_low": 0.0, "care_growth_high": 0.0,
-    "non_economic_tri": [5000, 20000, 60000],
-    "us_fault_share_beta": [8, 2],
-    "minor_count_award_tri": [1000, 3000, 8000]
+    "monthly_income_mean": 3000,
+    "monthly_income_sd": 200,
+    "participation_low": 0.3,
+    "participation_high": 0.4,
+    "col_low": 0.0,
+    "col_high": 0.0,
+    "care_monthly_tri": [
+      500,
+      1500,
+      3000
+    ],
+    "care_growth_low": 0.0,
+    "care_growth_high": 0.0,
+    "non_economic_tri": [
+      5000,
+      20000,
+      60000
+    ],
+    "us_fault_share_beta": [
+      8,
+      2
+    ],
+    "minor_count_award_tri": [
+      1000,
+      3000,
+      8000
+    ]
   },
   "damage_reasons": {
-    "lost_earnings": {"holds": "Pay records for the four months off work.", "gives": "The defense shows the time off was longer than medically needed."},
-    "care": {"holds": "Surgery and therapy bills.", "gives": "Some costs were covered by insurance."},
-    "non_economic": {"holds": "Medical records of the injury and recovery.", "gives": "Recovery was quick and complete."},
-    "fault": {"holds": "Two written reports and a log entry show notice.", "gives": "The plaintiff leaned on the case."}
+    "Lost wages": {
+      "holds": "Pay records for the four months off work.",
+      "gives": "The defense shows the time off was longer than medically needed."
+    },
+    "Surgery and therapy": {
+      "holds": "Surgery and therapy bills.",
+      "gives": "Some costs were covered by insurance."
+    },
+    "Non-economic harm": {
+      "holds": "Medical records of the injury and recovery.",
+      "gives": "Recovery was quick and complete."
+    },
+    "fault": {
+      "holds": "Two written reports and a log entry show notice.",
+      "gives": "The plaintiff leaned on the case."
+    }
   },
   "counts": [
-    {"id": "C1", "name": "Negligence: failure to repair a known hazard", "screening": "passed", "acts_after_sf95": false,
-     "p": {"state_tort_analog": 0.9, "exhausted": 1.0, "conduct_involves_judgment": 0.5, "policy_grounded": 0.4, "mandatory_directive": 0.6,
-           "arises_out_of_listed_tort": 0.05, "independent_duty": 0.8, "breach_proof": 0.75, "causation": 0.8}},
-    {"id": "C2", "name": "Inaccurate record entry", "screening": "unclear", "acts_after_sf95": true, "echo_of": "C1",
-     "p": {"state_tort_analog": 0.3, "exhausted": 0.2, "conduct_involves_judgment": 0.4, "policy_grounded": 0.3, "mandatory_directive": 0.4,
-           "arises_out_of_listed_tort": 0.6, "independent_duty": 0.3, "breach_proof": 0.5, "causation": 0.3, "usable_as_evidence": 0.5}}
+    {
+      "id": "C1",
+      "name": "Negligence: failure to repair a known hazard",
+      "screening": "passed",
+      "acts_after_sf95": false,
+      "p": {
+        "state_tort_analog": 0.9,
+        "exhausted": 1.0,
+        "conduct_involves_judgment": 0.5,
+        "policy_grounded": 0.4,
+        "mandatory_directive": 0.6,
+        "arises_out_of_listed_tort": 0.05,
+        "independent_duty": 0.8,
+        "breach_proof": 0.75,
+        "causation": 0.8
+      }
+    },
+    {
+      "id": "C2",
+      "name": "Inaccurate record entry",
+      "screening": "unclear",
+      "acts_after_sf95": true,
+      "echo_of": "C1",
+      "p": {
+        "state_tort_analog": 0.3,
+        "exhausted": 0.2,
+        "conduct_involves_judgment": 0.4,
+        "policy_grounded": 0.3,
+        "mandatory_directive": 0.4,
+        "arises_out_of_listed_tort": 0.6,
+        "independent_duty": 0.3,
+        "breach_proof": 0.5,
+        "causation": 0.3,
+        "usable_as_evidence": 0.5
+      }
+    }
   ],
-  "echo": {"boost_per_admitted_count": 0.05, "cap": 0.9},
-  "costs": {
-    "plaintiff_hours": [80, 150, 300], "plaintiff_hour_value": 25, "plaintiff_out_of_pocket": [300, 800, 2000],
-    "defense_hours": [100, 200, 400], "defense_hour_cost": 120
+  "echo": {
+    "boost_per_admitted_count": 0.05,
+    "cap": 0.9
   },
-  "attrition": {"plaintiff_capacity": 40, "defense_capacity": 120, "plaintiff_effectiveness": 1.5, "defense_effectiveness": 1.0, "bottleneck_share": 0.7},
-  "zen": {"sense": 8, "cents": 7, "scents": 8, "stated": false,
-          "why": {"sense": "Written notice and a log entry.", "cents": "Damages are modest and well documented.", "scents": "A plain safety story."}},
+  "costs": {
+    "plaintiff_hours": [
+      80,
+      150,
+      300
+    ],
+    "plaintiff_hour_value": 25,
+    "plaintiff_out_of_pocket": [
+      300,
+      800,
+      2000
+    ],
+    "defense_hours": [
+      100,
+      200,
+      400
+    ],
+    "defense_hour_cost": 120
+  },
+  "attrition": {
+    "plaintiff_capacity": 40,
+    "defense_capacity": 120,
+    "plaintiff_effectiveness": 1.5,
+    "defense_effectiveness": 1.0,
+    "bottleneck_share": 0.7
+  },
+  "zen": {
+    "sense": 8,
+    "cents": 7,
+    "scents": 8,
+    "stated": false,
+    "why": {
+      "sense": "Written notice and a log entry.",
+      "cents": "Damages are modest and well documented.",
+      "scents": "A plain safety story."
+    }
+  },
   "anticipated_defense": [
-    {"move": "Expel", "label": "Motion to dismiss: discretionary function", "they_say": "Scheduling repairs is a judgment about resources.",
-     "rebuttal": "A maintenance rule required known hazards to be repaired or closed off. No policy judgment covers leaving a reported hazard in place.",
-     "evidence": ["The maintenance rule", "The two written reports", "The log entry"], "concede": "Repair budgets are discretionary in general."},
-    {"move": "Accuse", "label": "Comparative fault", "they_say": "The plaintiff leaned on the case.",
-     "rebuttal": "The panel was loose before anyone touched it, as the reports show.", "evidence": ["Photos", "Reports"], "concede": "A small share if the evidence supports it."},
-    {"move": "Propose", "label": "A low offer", "they_say": "A number with no basis.", "rebuttal": "Ask how it was built; answer component by component.",
-     "evidence": ["The settlement-zone page"], "concede": "Only with a stated reason."}
+    {
+      "move": "Expel",
+      "label": "Motion to dismiss: discretionary function",
+      "they_say": "Scheduling repairs is a judgment about resources.",
+      "rebuttal": "A maintenance rule required known hazards to be repaired or closed off. No policy judgment covers leaving a reported hazard in place.",
+      "evidence": [
+        "The maintenance rule",
+        "The two written reports",
+        "The log entry"
+      ],
+      "concede": "Repair budgets are discretionary in general."
+    },
+    {
+      "move": "Accuse",
+      "label": "Comparative fault",
+      "they_say": "The plaintiff leaned on the case.",
+      "rebuttal": "The panel was loose before anyone touched it, as the reports show.",
+      "evidence": [
+        "Photos",
+        "Reports"
+      ],
+      "concede": "A small share if the evidence supports it."
+    },
+    {
+      "move": "Propose",
+      "label": "A low offer",
+      "they_say": "A number with no basis.",
+      "rebuttal": "Ask how it was built; answer component by component.",
+      "evidence": [
+        "The settlement-zone page"
+      ],
+      "concede": "Only with a stated reason."
+    }
   ],
   "insurance": {
     "intro": "For the United States the coverage is the FTCA itself; its exceptions work as the exclusions.",
     "payer": "FTCA judgments and DOJ settlements are generally paid from the Judgment Fund (31 U.S.C. 1304).",
     "exclusions": [
-      {"clause": "28 U.S.C. 2680(a) discretionary function", "reasonable_if": "It shields policy choices, not failure to follow a mandatory repair rule."}
+      {
+        "clause": "28 U.S.C. 2680(a) discretionary function",
+        "reasonable_if": "It shields policy choices, not failure to follow a mandatory repair rule."
+      }
     ],
     "behavior_test": "A reasonable operator can follow its repair rule and stay outside the exclusion."
   },
-  "open_questions": ["The exact text of the maintenance rule.", "Whether the record entry was part of the administrative claim."]
+  "open_questions": [
+    "The exact text of the maintenance rule.",
+    "Whether the record entry was part of the administrative claim."
+  ],
+  "event_horizon_link": {
+    "results": "event-horizon-results.json",
+    "lead_count": "C1",
+    "breach_proof": {
+      "technique": "bowtie",
+      "correlation": 0.5
+    },
+    "causation": {
+      "technique": "escalation"
+    },
+    "damages": {
+      "technique": "damages"
+    }
+  },
+  "intake": {
+    "condition": "Prepared first hearing, one party"
+  }
 }

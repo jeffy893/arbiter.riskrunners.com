@@ -40,6 +40,7 @@
 <div class="paperbar"><div class="wrap"><span><span class="ttl">The method behind this site: <em>Grand Arbiter methodology context</em></span><span class="short">The method behind this site</span></span><span class="pl"><a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/.kiro/context.md" target="_blank" rel="noopener">Read the method</a><a href="Begin_With_The_End_In_Mind.pdf" target="_blank" rel="noopener"><span class="ttl">Read the paper (PDF)</span><span class="short">Paper (PDF)</span></a><a class="code" href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener"><span class="ttl">Pipeline code</span><span class="short">Code</span></a></span></div></div>
 <nav class="tabs" id="tabs"><div class="wrap">
   <button data-tab="t0" class="on">Overview</button>
+  <button data-tab="t9">0 · Event Horizon</button>
   <button data-tab="t1">1 · Frame the case</button>
   <button data-tab="t2">2 · Law to code</button>
   <button data-tab="t3">3 · Meaning space</button>
@@ -55,16 +56,18 @@
 <!-- OVERVIEW -->
 <section id="t0" class="tab on">
   <h2>The idea in 30 seconds</h2>
-  <div class="flow"><span>Someone tells their story</span><i>→</i><span>Law becomes rules</span><i>→</i><span>Both sides are simulated</span><i>→</i><span>A settlement range comes back</span><i>→</i><span>Backtest against real cases</span></div>
+  <div class="flow"><span>Someone tells their story</span><i>→</i><span>Event Horizon: map the risk factors</span><i>→</i><span>Law becomes rules</span><i>→</i><span>Both sides are simulated</span><i>→</i><span>A settlement range comes back</span><i>→</i><span>Backtest against real cases</span></div>
+  <p><strong>Two services, in order.</strong> The <a href="#" data-go="t9">Event Horizon report</a> maps a person's decision point and its risk factors with ISO 31010 techniques. When that decision point is a dispute, the <strong>Arbitration report</strong> builds on it: the incident analysis supplies the chances of proving breach and causation, and the damages model.</p>
   <p>The <strong>Grand Arbiter</strong> would take a recorded account of a dispute, as in a Street Math session, and return a report: is this a valid case, what is each side's best alternative, and where would a fair settlement land. The goal is to settle out of court.</p>
   <p>It combines five things that exist separately today: <strong>Catala</strong> (a language that turns statutes into code), <strong>predicate calculus</strong> for facts and standards, <strong>statecraft moves</strong> as the bounded set of things a prosecutor or defender can do, <strong>agent-based simulation</strong> borrowed from NetLogo models, and a <strong>meaning-space trace</strong> of how each side's story moves a listener (the <em>begin with the end in mind</em> idea).</p>
   <a class="codecard" href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener noreferrer">
     <span class="cc-kicker">Start here · open source</span>
     <span class="cc-title">The Grand Arbiter pipeline</span>
-    <span class="cc-text">A working starting point: a case frame and a session transcript go in, an arbitration report and a set of rebuttal cards come out (HTML with embedded charts, and PDF). Federal Tort Claims Act rules first, written in Catala and checked against a Python mirror on every input combination.</span>
+    <span class="cc-text">A working starting point. One session transcript, and the frames written from it, go in. An Event Horizon report (ISO 31010 risk factors) comes out, then an Arbitration report and rebuttal cards that build on it, as HTML with embedded charts and as PDF. Either report also runs on its own. Federal Tort Claims Act rules first, written in Catala and checked against a Python mirror on every input combination.</span>
     <span class="cc-path">github.com/jeffy893/arbiter.riskrunners.com/<b>pipeline</b> →</span>
   </a>
   <div class="cc-links">
+    <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/QUESTIONS.md" target="_blank" rel="noopener noreferrer">Questions to ask</a>
     <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/README.md" target="_blank" rel="noopener noreferrer">README and quick start</a>
     <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/catala/ftca.catala_en" target="_blank" rel="noopener noreferrer">Catala rules (DRAFT)</a>
     <a href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline/arbiter" target="_blank" rel="noopener noreferrer">Python modules</a>
@@ -73,7 +76,8 @@
   </div>
   <pre class="cc-cmd">git clone https://github.com/jeffy893/arbiter.riskrunners.com.git
 cd arbiter.riskrunners.com
-python3 pipeline/run.py --frame pipeline/examples/sample-case/case-frame.json --out /tmp/sample</pre>
+cp -r pipeline/examples/sample-case /tmp/sample
+python3 pipeline/run_all.py --dir /tmp/sample</pre>
   <p class="small">Requires Python 3.9+, numpy, matplotlib, and weasyprint for PDFs. Keep real transcripts and case frames in a private folder and point the pipeline at it; outputs are written there, never into this repo.</p>
   <blockquote class="pq">Isn't it nice when your friend says you have a valid case, no matter how petty it is?<cite>The guiding question, from the December 21, 2026 recording. Every report opens with it.</cite></blockquote>
   <h3>Try it: is it a valid case?</h3>
@@ -88,6 +92,7 @@ python3 pipeline/run.py --frame pipeline/examples/sample-case/case-frame.json --
   <h2>What each step does</h2>
   <div class="tscroll"><table class="plain">
     <tr><th>Step</th><th>What it answers</th><th>What you can do here</th></tr>
+    <tr><td><a href="#" data-go="t9">0 · Event Horizon</a></td><td>What are the risk factors, and what happened?</td><td>See how the incident analysis feeds the arbitration, and the questions to ask.</td></tr>
     <tr><td><a href="#" data-go="t1">1 · Frame the case</a></td><td>What happened, to whom, for how much?</td><td>See the case frame and the three prompts.</td></tr>
     <tr><td><a href="#" data-go="t2">2 · Law to code</a></td><td>Which rules apply?</td><td>Run a fictional late-fee statute with exceptions and see which rule won.</td></tr>
     <tr><td><a href="#" data-go="t3">3 · Meaning space</a></td><td>How does each story move a listener?</td><td>Compare a straight shot with a corkscrew, an orthogonal veer and a step back.</td></tr>
@@ -98,6 +103,46 @@ python3 pipeline/run.py --frame pipeline/examples/sample-case/case-frame.json --
     <tr><td><a href="https://github.com/jeffy893/arbiter.riskrunners.com/tree/main/pipeline" target="_blank" rel="noopener noreferrer">Pipeline code</a></td><td>Can I run it?</td><td>Steps 1 to 5 as an open-source Python and Catala pipeline that produces the report.</td></tr>
   </table></div>
   <div class="callout"><b>Where it came from</b>The idea is in an allegory, <a href="https://wiki.richards.systems/pages/The-Grand-Arbiter_78675969.html" target="_blank" rel="noopener noreferrer">The Grand Arbiter</a>: one character wants a single model that retrospectively predicts court cases from Sharia to Sanskrit to Mandarin to English. The other suggests running it like the fusion-reactor race: each country trains on its own legal system, then results are cross-compared.</div>
+</section>
+
+<!-- 0 EVENT HORIZON -->
+<section id="t9" class="tab">
+  <h2>0 · Event Horizon: the risk factors first</h2>
+  <div class="callout plain"><b>In plain English</b>Before anyone can say how strong a case is, someone has to map what happened: what should have stopped it, what did not, and what it cost. That map is the Event Horizon report.</div>
+  <p>An <strong>event horizon</strong> is a decision point where several futures split. In a 30-minute session the person talks about it while the listener asks for dollars, probabilities and three reasons (3zen). The analyst then picks the 3 to 5 ISO 31010 or Street-Fighting Mathematics techniques that fit this case, and the pipeline computes and charts them. Anyone can use it, with or without a dispute. Each technique has a teaching screenplay at <a href="https://street.riskrunners.com" target="_blank" rel="noopener noreferrer">street.riskrunners.com</a>.</p>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Kind of question</th><th>Technique</th></tr>
+    <tr><td>An incident: causes, barriers, consequences</td><td>Bow tie</td></tr>
+    <tr><td>How a situation moves from bad to worse</td><td>Markov analysis</td></tr>
+    <tr><td>A range of outcomes instead of one guess</td><td>Monte Carlo</td></tr>
+    <tr><td>Choices with uncertain outcomes</td><td>Decision tree</td></tr>
+    <tr><td>Independent layers of protection</td><td>LOPA</td></tr>
+    <tr><td>Root causes, by category</td><td>Ishikawa (fishbone)</td></tr>
+    <tr><td>The few problems that carry most of the cost</td><td>Pareto</td></tr>
+    <tr><td>Options compared by present value</td><td>Cost/benefit</td></tr>
+    <tr><td>Events that change each other's odds</td><td>Cross impact</td></tr>
+    <tr><td>Players who compete or cooperate</td><td>Game theory</td></tr>
+  </table></div>
+  <h3>Why the arbitration needs it</h3>
+  <p>The arbitration asks, for each claim: was the duty breached, did the breach cause the harm, and what is the harm worth? A conversation about the dispute rarely answers those with numbers. The incident analysis does. A well-prepared party has usually done this work already, with friends, a paralegal or an AI assistant. Everyone else needs the Event Horizon session first.</p>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Arbitration input</th><th>Comes from</th><th>How</th></tr>
+    <tr><td>Breach proven</td><td>Bow tie</td><td>The required barriers that failed, weighted by evidence (a document counts more than a memory), discounted because failures share causes.</td></tr>
+    <tr><td>Causation proven</td><td>Markov, run twice</td><td>How much likelier the harm was as things went than with the controls working.</td></tr>
+    <tr><td>Damages</td><td>Monte Carlo</td><td>The same components, used unchanged.</td></tr>
+  </table></div>
+  <p>In the arbitration report these inputs are tagged <em>Event Horizon</em>, and each formula is printed beside its number. Inputs that did not come from the Event Horizon stay marked as the analyst's estimate.</p>
+  <h3>The questions come first</h3>
+  <p>Neither report is any good without the right questions at the start. The listener asks them while the person talks, and each one feeds a named field: <a href="https://github.com/jeffy893/arbiter.riskrunners.com/blob/main/pipeline/QUESTIONS.md" target="_blank" rel="noopener noreferrer">the questions to ask</a>.</p>
+  <div class="tscroll"><table class="plain compact">
+    <tr><th>Ask</th><th>Feeds</th></tr>
+    <tr><td>What decision are you facing, and what do you want to be true when it is over?</td><td>The event horizon and its end in mind</td></tr>
+    <tr><td>What should have stopped it? Was that step required? Did it happen, and how do you know?</td><td>Bow tie barriers and their evidence</td></tr>
+    <tr><td>If the right steps had been taken, how likely is it this would still have happened?</td><td>Markov with controls, and so causation</td></tr>
+    <tr><td>What did it cost, and what is the lowest and highest each cost could be?</td><td>Monte Carlo, and so damages</td></tr>
+    <tr><td>What will the other side say, and what would you concede, and why?</td><td>Defense moves and rebuttal cards</td></tr>
+  </table></div>
+  <div class="callout"><b>Reading this</b>The two reports are separate programs that share one session. Run the Event Horizon on its own for any decision. For a dispute, run both: the arbitration then starts from the incident analysis instead of from guesses.</div>
 </section>
 
 <!-- 1 FRAME -->

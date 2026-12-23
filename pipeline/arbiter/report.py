@@ -13,6 +13,8 @@ import os
 import shutil
 import subprocess
 
+from reportkit import kit
+
 from . import moves as mv
 from .rules_ftca import ALL_RULES, INPUT_LABELS, REFERENCE_RULES
 
@@ -31,65 +33,7 @@ PREP = {
     "arises_out_of_listed_tort": "Frame the lead count as the agency's negligence, not as a claim for assault or false imprisonment.",
 }
 
-CSS = """
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',Helvetica,Arial,sans-serif;background:#fdfcfb;color:#2d2d2d;line-height:1.6;overflow-x:hidden}
-.container{max-width:820px;margin:0 auto;padding:40px 32px;overflow:hidden;word-wrap:break-word;overflow-wrap:break-word}
-@page{size:Letter;margin:16mm 14mm}
-@media print{body{background:#fff}.container{padding:0;max-width:100%}.page-break{page-break-before:always}}
-.logo{width:140px;margin-bottom:8px}
-.report-header{text-align:center;padding-bottom:26px;border-bottom:2px solid #e8e4e0;margin-bottom:30px}
-.report-header h1{font-size:2em;font-weight:800;color:#1a1a1a;letter-spacing:-.5px;margin-bottom:4px}
-.subtitle{font-size:1.05em;color:#8a7968;font-weight:300}
-.date{font-size:.82em;color:#999;margin-top:8px;letter-spacing:1px}
-.private-tag{display:inline-block;background:#c62828;color:#fff;font-size:.7em;font-weight:700;padding:3px 10px;border-radius:3px;letter-spacing:2px;margin-top:10px}
-h2{font-size:1.35em;font-weight:700;color:#1a1a1a;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid #e8e4e0}
-h3{font-size:1.05em;font-weight:600;color:#2E86AB;margin:22px 0 8px}
-p{margin-bottom:11px;font-size:.94em}
-ul,ol{margin:0 0 12px 22px;font-size:.93em}li{margin:3px 0}
-table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:.84em;table-layout:fixed;word-wrap:break-word;overflow-wrap:break-word}
-th{background:#f4f1ed;color:#5d4037;font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid #d4c5b0}
-td{padding:8px 10px;border-bottom:1px solid #e8e4e0;vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.box{background:#f9f7f4;border:1px solid #e8e4e0;border-left:4px solid #2E86AB;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;overflow:hidden;word-wrap:break-word;overflow-wrap:break-word}
-.box.warn{border-left-color:#f57f17}.box.good{border-left-color:#2e7d32}.box.bad{border-left-color:#c62828}
-.box h4{font-size:.78em;letter-spacing:1.5px;text-transform:uppercase;color:#8a7968;margin-bottom:6px}
-.box p{margin:0 0 6px;font-size:.9em}
-.precision-warning{background:#fff3e0;border:2px solid #ff9800;border-radius:8px;padding:16px 20px;margin-bottom:26px;overflow:hidden}
-.precision-warning h3{color:#e65100;font-size:.88em;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px}
-.precision-warning p{font-size:.88em;color:#5d4037}
-.inferred{display:inline-block;background:#ff9800;color:#fff;font-size:.66em;font-weight:700;padding:1px 6px;border-radius:3px;letter-spacing:.5px;vertical-align:middle}
-.draft{display:inline-block;background:#8a7968;color:#fff;font-size:.66em;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:middle}
-.zen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 18px}
-.zen-card{background:#f9f7f4;border:1px solid #e8e4e0;border-radius:8px;padding:14px;text-align:center;overflow:hidden}
-.zen-label{font-size:.72em;letter-spacing:1px;text-transform:uppercase;color:#8a7968;margin-bottom:4px}
-.zen-score{font-size:1.9em;font-weight:800}
-.zen-desc{font-size:.76em;color:#666;margin-top:4px}
-.verdict{text-align:center;margin:6px 0 20px}.verdict .big{font-size:1.5em;font-weight:800}
-.score-pursue{color:#2e7d32}.score-pray{color:#f57f17}.score-pass{color:#c62828}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 20px}
-.card{background:#f9f7f4;border:1px solid #e8e4e0;border-radius:8px;padding:12px 14px;word-wrap:break-word;overflow-wrap:break-word}
-.card span{display:block;line-height:1.35}
-.card b{display:block;font-size:1.3em;font-weight:800;font-variant-numeric:tabular-nums}
-.card span{font-size:.74em;color:#777}
-.chart-container{text-align:center;margin:16px 0 22px}
-.chart-container img{max-width:100%;height:auto;border:1px solid #e8e4e0;border-radius:6px}
-.chart-caption{font-size:.76em;color:#888;margin-top:6px;font-style:italic}
-blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid #c9a227;background:#f9f7f4;font-style:italic}
-blockquote cite{display:block;font-style:normal;font-size:.8em;color:#888;margin-top:4px}
-.g-pos{color:#2e7d32;font-weight:700}.g-neg{color:#c62828;font-weight:700}
-.report-footer{margin-top:40px;padding-top:20px;border-top:2px solid #e8e4e0;text-align:center;font-size:.85em;color:#666}
-.report-footer .name{font-weight:700;color:#1a1a1a;font-size:1.05em}
-.report-footer a{color:#2E86AB;text-decoration:none}
-.disclaimer{font-size:.78em;color:#888;background:#f9f7f4;border-radius:6px;padding:12px 16px;margin-top:26px}
-.rcard{border:1px solid #d4c5b0;border-radius:8px;padding:14px 18px;margin:0 0 16px;page-break-inside:avoid;background:#fff}
-.rcard .mv{font-size:.72em;letter-spacing:1.5px;text-transform:uppercase;color:#8a7968}
-.rcard h3{margin:2px 0 8px;color:#1a1a1a}
-.rcard .lbl{font-size:.72em;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#2E86AB;margin-top:8px}
-.rcard p,.rcard li{font-size:.88em}
-.zen-grid,.cards,.box,.chart-container,blockquote,.verdict,tr{page-break-inside:avoid}
-@media(max-width:640px){.container{padding:22px 16px}.zen-grid,.cards{grid-template-columns:1fr 1fr}.report-header h1{font-size:1.5em}}
-"""
+CSS = kit.CSS
 
 
 def money(x):
@@ -152,6 +96,11 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
     lead = counts[0]
     z = frame["zen"]
     total, action, zcls, zhtml = zen_block(z)
+    prov = {(p["key"]): p for p in frame.get("_provenance", [])}
+
+    def tag(key):
+        return "<span class='eh-tag'>EVENT HORIZON</span>" if key in prov else "<span class='inferred'>INFERRED</span>"
+
     h = []
     A = h.append
     A('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">')
@@ -196,6 +145,18 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
         A("<tr><td>%s</td><td>%s%s</td></tr>" % (E(t["when"]), E(t["what"]), " <span class='inferred'>CONFIRM</span>" if t.get("open") else ""))
     A("</table>")
 
+    if prov:
+        A('<h3>What the Event Horizon report contributed</h3>')
+        A("<p>This arbitration report reads the client's Event Horizon report. The inputs below come from that analysis of the incident and its "
+          "risk factors, not from the analyst's guess, and are tagged <span class='eh-tag'>EVENT HORIZON</span> wherever they appear.</p>")
+        A("<table><tr><th style='width:20%'>Input</th><th style='width:14%' class='n'>Value</th><th style='width:22%'>From</th><th>How</th></tr>")
+        for p in frame["_provenance"]:
+            val = money(p["new"]) if p["key"] == "damages" else pct(p["new"])
+            A("<tr><td>%s%s</td><td class='n'>%s</td><td>%s</td><td>%s</td></tr>" % (
+                E({"breach_proof": "Breach proven", "causation": "Causation proven", "damages": "Damages model (median)"}.get(p["key"], p["key"])),
+                (" (%s)" % E(p["count"])) if p.get("count") else "", val, E(p["source"]), E(p["how"])))
+        A("</table>")
+
     # 3. law to code
     A('<h2 class="page-break">3 · Law to code: which counts survive the rules</h2>')
     A("<p>The FTCA screening questions are written as Catala rules: a general case, exceptions, and exceptions to the exceptions. "
@@ -228,9 +189,9 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
     A("<h3>The typed unknowns for %s</h3><table><tr><th>Question</th><th class='n' style='width:16%%'>Probability</th></tr>" % E(lead["id"]))
     for name, (lab, key) in INPUT_LABELS.items():
         if key in lead["p"]:
-            A("<tr><td>%s</td><td class='n'>%s <span class='inferred'>INFERRED</span></td></tr>" % (E(lab), pct(lead["p"][key])))
-    A("<tr><td>Breach proven on the record</td><td class='n'>%s <span class='inferred'>INFERRED</span></td></tr>" % pct(lead["p"]["breach_proof"]))
-    A("<tr><td>Causation proven</td><td class='n'>%s <span class='inferred'>INFERRED</span></td></tr></table>" % pct(lead["p"]["causation"]))
+            A("<tr><td>%s</td><td class='n'>%s %s</td></tr>" % (E(lab), pct(lead["p"][key]), tag(key)))
+    A("<tr><td>Breach proven on the record</td><td class='n'>%s %s</td></tr>" % (pct(lead["p"]["breach_proof"]), tag("breach_proof")))
+    A("<tr><td>Causation proven</td><td class='n'>%s %s</td></tr></table>" % (pct(lead["p"]["causation"]), tag("causation")))
     ec = frame.get("echo", {})
     A('<div class="box good"><h4>The echo: dismissed counts still testify</h4><p>%s</p></div>' % E(
         "Counts that rest on acts after the SF-95 are likely to fall on exhaustion (%s of runs for each). "
@@ -295,10 +256,9 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
     A("<p>Give nothing up without a reason. These are the reasons, component by component.</p>")
     A("<table><tr><th style='width:26%'>Component</th><th class='n' style='width:16%'>Mean if liable</th><th>Holds up because</th><th>Gives ground if</th></tr>")
     dr = frame.get("damage_reasons", {})
-    rows = [("lost_earnings", "Lost earning capacity", money(cm["lost_earnings"])),
-            ("care", "Future care", money(cm["care"])),
-            ("non_economic", "Non-economic harm", money(cm["non_economic"])),
-            ("fault", "Fault split with any nonparty", pct(res["fault_mean"]) + " to the defendant")]
+    legacy = {"lost_earnings": "Lost earning capacity", "care": "Future care", "non_economic": "Non-economic harm"}
+    rows = [(k, legacy.get(k, k), money(v)) for k, v in cm.items() if k != "total"]
+    rows.append(("fault", "Fault split with any nonparty", pct(res["fault_mean"]) + " to the defendant"))
     for key, lab, val in rows:
         r = dr.get(key, {})
         A("<tr><td>%s</td><td class='n'>%s</td><td>%s</td><td>%s</td></tr>" % (E(lab), val, E(r.get("holds", "")), E(r.get("gives", ""))))
@@ -345,12 +305,7 @@ def build(frame, res, sens_base, sens_rows, lanch, thread_m, thread_info, images
 
 
 def footer(p):
-    return ('<div class="report-footer"><div class="name">%s</div><div>%s</div><div><a href="mailto:%s" target="_blank" rel="noopener noreferrer">%s</a></div>'
-            '<div><a href="https://integralmass.com" target="_blank" rel="noopener noreferrer">integralmass.com</a> | '
-            '<a href="https://riskrunners.com" target="_blank" rel="noopener noreferrer">riskrunners.com</a> | '
-            '<a href="https://jeffersonrichards.com" target="_blank" rel="noopener noreferrer">jeffersonrichards.com</a></div>'
-            '<div style="margin-top:6px;font-size:.85em;color:#999">Method: <a href="https://arbiter.riskrunners.com" target="_blank" rel="noopener noreferrer">arbiter.riskrunners.com</a></div></div>'
-            % (E(p["name"]), E(p["org"]), E(p["email"]), E(p["email"])))
+    return kit.footer(p)
 
 
 def build_cards(frame, logo_path, prepared_by):

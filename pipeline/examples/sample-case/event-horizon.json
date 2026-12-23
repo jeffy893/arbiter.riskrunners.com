@@ -1,0 +1,118 @@
+{
+  "_note": "FICTIONAL sample. No real person or event. Every probability is a placeholder. Written from transcript.txt in this folder.",
+  "meta": {
+    "client": "Alex Doe (fictional)",
+    "title": "Alex Doe (fictional): an injury from a hazard that was reported twice",
+    "session_date": "2026-01-15",
+    "report_date": "2026-01-16",
+    "speaker": "Alex Doe"
+  },
+  "intake": {"condition": "Prepared first hearing, one party"},
+  "event_horizon": {
+    "decision": "Whether to pursue a claim for the injury, settle for what is offered, or let it go.",
+    "core_tension": "Alex wants the surgery and lost months paid back and wants the hazard fixed for the next volunteer, but a claim against the government is slow and the manager's later note calls Alex careless.",
+    "end_in_mind": "Places that invite the public should fix hazards they already know about."
+  },
+  "facts": [
+    {"label": "Written hazard reports before the injury", "value": "2", "source": "stated"},
+    {"label": "Maintenance log entry", "value": "Yes", "source": "document"},
+    {"label": "Monthly earnings before the injury", "value": "$3,000", "source": "stated"},
+    {"label": "Months off work", "value": "4", "source": "stated"},
+    {"label": "Administrative claim", "value": "$90,000, denied", "source": "stated"}
+  ],
+  "zen": {
+    "question": "Pursue the claim?",
+    "sense": 8, "cents": 7, "scents": 8, "stated": false,
+    "why": {"sense": "Two written reports and a log entry show notice.", "cents": "Damages are modest and documented.", "scents": "A plain safety story with a public-interest end."}
+  },
+  "techniques": [
+    {
+      "id": "bowtie", "type": "bow_tie",
+      "title": "Bow Tie: the loose panel that fell",
+      "why": "The incident has a clear top event, causes on the left and consequences on the right. Negligence is a story about barriers that should have held and did not.",
+      "top_event": "Glass panel falls on a volunteer",
+      "threats": [
+        {"label": "Loose panel left in service", "p": 0.6},
+        {"label": "Heavy visitor traffic", "p": 0.3},
+        {"label": "Volunteers working at the case", "p": 0.5}
+      ],
+      "preventive": [
+        {"label": "Repair a reported hazard", "required": true, "status": "failed", "evidence": "document"},
+        {"label": "Close off the display until fixed", "required": true, "status": "failed", "evidence": "stated"},
+        {"label": "Warn volunteers in writing", "required": false, "status": "failed", "evidence": "inferred"},
+        {"label": "Routine safety inspection", "required": true, "status": "unknown", "evidence": "inferred"}
+      ],
+      "reactive": [
+        {"label": "First aid on site", "required": true, "status": "held", "evidence": "stated"},
+        {"label": "Incident report filed", "required": true, "status": "held", "evidence": "stated"},
+        {"label": "Accurate record of the incident", "required": true, "status": "failed", "evidence": "stated"}
+      ],
+      "consequences": [
+        {"label": "Surgery and therapy"},
+        {"label": "Four months without pay"},
+        {"label": "Fear of returning"},
+        {"label": "A record that blames the injured"}
+      ],
+      "escalation_factors": "The manager received both reports; the log shows the second; the record entry blaming the volunteer was written after the claim.",
+      "finding": "{required_failed} of {required} required barriers failed. The two that matter most, repairing the reported hazard and closing off the display, are the ones the reports and the log cover."
+    },
+    {
+      "id": "escalation", "type": "markov",
+      "title": "Markov: how a reported hazard becomes an injury",
+      "why": "A loose panel moves through states week by week. Comparing the chain as it ran with the chain under working controls shows how much of the harm the failed controls account for.",
+      "states": ["Repaired", "Loose", "Failing", "Fell"],
+      "start": "Loose",
+      "steps": 6,
+      "step_label": "Weeks after the first report",
+      "harm_state": "Fell",
+      "matrix": [[1.0, 0, 0, 0], [0.02, 0.70, 0.25, 0.03], [0.02, 0.0, 0.73, 0.25], [0, 0, 0, 1.0]],
+      "matrix_with_controls": [[1.0, 0, 0, 0], [0.70, 0.25, 0.04, 0.01], [0.60, 0.0, 0.32, 0.08], [0, 0, 0, 1.0]],
+      "title_without": "As things went (no repair)",
+      "title_with": "With the repair rule followed",
+      "finding": "The chance the panel fell within six weeks is {p_harm_pct} as things went and {p_harm_with_controls_pct} with the repair rule followed, so the failed controls account for {attributable_fraction_pct} of the harm."
+    },
+    {
+      "id": "damages", "type": "monte_carlo",
+      "title": "Monte Carlo: what the injury cost",
+      "why": "Alex named a monthly wage, the months off and the claim amount. Simulating each component tests whether $90,000 sits inside a defensible range.",
+      "runs": 20000,
+      "components": [
+        {"name": "Lost wages", "dist": {"type": "annuity", "monthly": {"type": "normal", "mean": 3000, "sd": 200}, "years": 1, "share": {"type": "uniform", "low": 0.3, "high": 0.4}}},
+        {"name": "Surgery and therapy", "dist": {"type": "triangular", "low": 12000, "mode": 22000, "high": 40000}},
+        {"name": "Non-economic harm", "dist": {"type": "triangular", "low": 5000, "mode": 20000, "high": 60000}}
+      ],
+      "thresholds": [{"label": "Claim", "value": 90000}],
+      "finding": "The median total is {p50_money} and the 90th percentile {p90_money}. The $90,000 claim sits high in the range, which leaves room to negotiate without reading as unserious."
+    },
+    {
+      "id": "decide", "type": "decision_tree",
+      "title": "Decision Tree: pursue, settle early, or let it go",
+      "why": "This is the decision Alex faces. Putting a probability and a value on each branch makes the trade-off explicit.",
+      "decision": "Claim decision",
+      "unit": "$",
+      "options": [
+        {"name": "Pursue the claim", "outcomes": [
+          {"label": "Settles during the case", "p": 0.5, "value": 45000},
+          {"label": "Wins at trial", "p": 0.2, "value": 60000},
+          {"label": "Loses or is dismissed", "p": 0.3, "value": -4000}]},
+        {"name": "Accept an early offer", "outcomes": [
+          {"label": "Offer at about a third of the claim", "p": 1.0, "value": 30000}]},
+        {"name": "Let it go", "outcomes": [{"label": "No recovery", "p": 1.0, "value": 0}]}
+      ],
+      "finding": "Pursuing the claim has the higher expected value ({gap_money} more than the next best option), at the cost of time and a public record."
+    }
+  ],
+  "considered_not_used": [
+    {"technique": "Game Theory", "why": "Only one party has been heard; the other side's payoffs would be guesses."}
+  ],
+  "not_captured": [
+    "How the claim affects Alex's standing as a volunteer.",
+    "The value to the next volunteer of a hazard being fixed."
+  ],
+  "actions": [
+    {"action": "Get a copy of the maintenance log and both written reports.", "why": "They carry the two most important failed barriers."},
+    {"action": "Ask for the record entry written after the claim, with its date.", "why": "It may be evidence of the pattern even if it is not its own claim."},
+    {"action": "Collect the surgery and therapy bills and four months of pay records.", "why": "They anchor the damages model."}
+  ],
+  "next": "The incident analysis above feeds the arbitration report: the bow tie sets the chance of proving breach, the Markov model sets causation, and the Monte Carlo is the damages model."
+}

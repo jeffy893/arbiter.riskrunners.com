@@ -9,3 +9,11 @@ _build/
 # Never commit case data
 **/case-frame.json
 !pipeline/examples/sample-case/case-frame.json
+# Operator's private paths (template: .kiro/local.example.md)
+.kiro/local.md
+# Never commit case data
+**/event-horizon.json
+!pipeline/examples/sample-case/event-horizon.json
+**/event-horizon-results.json
+**/transcript*.txt
+!pipeline/examples/sample-case/transcript.txt
