@@ -1,6 +1,6 @@
 # Grand Arbiter: Methodology Context
 
-Status: methodology only. No pipeline code exists yet. This file is the reference to load before implementing anything in `arbiter.riskrunners.com` or before adding an arbitration report to `value.integralmass.com`.
+Status: methodology plus a first pipeline (`pipeline/`, section 12). This file is the reference to load before extending the pipeline or adding an arbitration report to `value.integralmass.com`.
 
 Origin: voice transcript `2026-12-21_Grand-Arbiter.txt` (this folder). Allegory: "The Grand Arbiter", 2025-12-06 (wiki.richards.systems).
 
@@ -44,6 +44,7 @@ The transcript links this to systematizing the family charter: derive bylaws fro
 | Family charter | `wiki.richards.systems/pages/2025-10-12-Family-Charter_160497665.html` | Charter mode |
 | Semantic engine | `02_lingualint-repo/lingualint` | NSM semantic primes, event codes, sentiment vectors (see 9.1) |
 | Catala | https://catala-lang.org, https://github.com/CatalaLang/catala | Law to code |
+| Book of Job | KJV (public domain), especially chapters 2, 9, 13, 38, 39 and 42 | The friends' council, the daysman, the limits of what any arbiter knows (section 14) |
 
 Note on the PDF: the paper's body text converted cleanly, but equations and the 3-D vector figures did not survive text extraction. Re-read the PDF for those. The paper also contains profanity and a few offensive passages from 2016 to 2018. Do not quote them in reports or on the site.
 
@@ -63,6 +64,8 @@ Extracted from the paper. These are the author's claims, kept as design principl
 8. **Phen and omenon.** Raw extracted units ("phen") become meaningful ("omenon") when attached to subjects and concepts, then timestamped into events, then linked into event-impact chains. For a dispute: facts, parties, and claims are omenon; the order and timing of their assertion is the event stream.
 9. **Clause threads.** A *clause* is a phen plus an evaluation. A *clause thread* is the sequence of clauses that constitutes an object of precedence. A document of precedence (deed, will, contract, case) is a sample of such threads. The plain-English sentence (subject, verb, object) is the unit of legal argument in the U.S.
 10. **Seven-sentence clusters.** The paper treats 7 sentences as the baseline unit that carries who, what, where, when, why. Use this as a chunking heuristic for transcripts, not as a law.
+11. **Gaming out a case among friends is healthy.** Job's friends came, sat with him, and argued his case with him. That is a natural way people process a grievance, and the arbitration session is built on it. Their counsel was also wrong in the end. A friend's verdict is not the tribunal's (section 14).
+12. **We were not there when the laws were set.** The rules we encode are a reading of law someone else wrote, and the human behavior we simulate is a distribution we sample, not a process we know. Every output carries that humility (section 14).
 
 The seven paper categories (order matters, with the paper's training weights): LOGIC, LANGUAGE GLIA, CONCEPT COMPLEMENT, EXISTENCE, EXPRESSION, SENTIMENT, OMENON. The paper's counts over 86,330 phen gave weights 0.118, 0.463, 0.326, 0.399, 0.680, 0.202, 1.908 and a keep/drop threshold of 0.5025. These come from a 2016-era news corpus. They are historical, not calibrated for legal text. Re-estimate on legal transcripts.
 
@@ -94,6 +97,8 @@ Eight stages. Each has an input, an output, and a falsifiable check.
 
 ### P1 Intake and case frame
 
+Read section 13 first. What a session yields depends on who is speaking and who is listening, and a conversation alone rarely supplies a full case frame.
+
 Same session shape as Street Math: prep talk, the person speaks, debrief. Reuse the three prompts, now applied to a dispute:
 
 - **Dollars.** Say amounts: what was lost, what is wanted, what a fight would cost.
@@ -110,6 +115,7 @@ Extract a **case frame** (all values marked `INFERRED` when the speaker did not 
 - forum or agreement mentioned (contract clause, arbitration clause, insurance policy)
 - jurisdiction (infer from place and subject if not stated; ask in the debrief)
 - the speaker's desired end (this is the "end in mind"; everything downstream starts from it)
+- the **intake condition** (section 13.2) and, for every field, its **provenance** (section 13.3)
 
 ### P2 Law to code
 
@@ -337,6 +343,8 @@ The claim to test: the pipeline predicts case outcomes better than baselines, is
 
 **Staged claims.** Do not claim "predicts any court case". Claim in steps: (1) rule layer reproduces computable outcomes exactly, (2) pipeline beats baselines on one case type in one U.S. jurisdiction, (3) holds across case types, (4) transfers to a second legal system, (5) transfers to systems with different structure (civil, religious-law, historical). Each step has a pass criterion fixed before the run.
 
+**Realistic intake.** A tribunal or a neutral hearing a case for the first time rarely meets a party who has rehearsed the case at length with a friend. Tag every test case with its intake condition (section 13.2) and report accuracy per condition. Run each rehearsed case twice: once on the full frame, once on a frame rebuilt from the transcript alone. The gap measures how much the result depends on preparation the system will not usually get.
+
 **Failure modes to log:** leakage, selection bias (cases that reach judgment differ from those that settle, and settled cases rarely publish outcomes), rule drift (law changes), overfitting to a judge, and tribunal model error.
 
 ---
@@ -350,6 +358,7 @@ The claim to test: the pipeline predicts case outcomes better than baselines, is
 - **Adversarial use.** The same tool can coach a party to game the tribunal. Keep the move set bounded by ethics rules, and do not add deceptive-tactic generation.
 - **Honest uncertainty.** Every number carries an interval. The paper's own principle applies: a hypothesis is "not yet false", never "true".
 - Do not include offensive language from the source paper in any output.
+- **A friend's session is not a hearing.** One party, a sympathetic listener, and shared history produce a frame that is fuller and more one-sided than what a neutral would get. Say so on the report (section 13).
 
 ---
 
@@ -396,3 +405,147 @@ Rule of thumb for each phase: write the pass criterion first, then build.
 - Report styling follows `value.integralmass.com/.kiro/context.md`: light, warm palette, no content overflow, base64 images, links with `target="_blank" rel="noopener noreferrer"`, `INFERRED` badges, signature block.
 - Website styling follows `ai.riskrunners.com` and `health.riskrunners.com`: one `index.html`, `style.css`, `js/core.js` (no DOM), `js/ui.js`, `test.js`, 16-pixel inputs on phones, tables that scroll with a frozen first column, tabs in one swipeable row, Open Graph card, CNAME for GitHub Pages, AGPL-3.0.
 - Every number on the site is synthetic or a placeholder, and the banner says so.
+
+---
+
+## 12. Pipeline (implemented)
+
+`pipeline/` implements P1 to P7 for Federal Tort Claims Act cases. See `pipeline/README.md` for commands.
+
+**Privacy rule.** The pipeline is public; sessions are not. A case lives in a private folder (for clients, `value.integralmass.com/<client>/<topic>/`) holding the transcript and a `case-frame.json`. Run `pipeline/run.py --frame <that file>`; outputs are written to the same private folder. Never copy a transcript or frame into this repo. `pipeline/examples/sample-case/` is fictional.
+
+**Per-session steps.**
+1. Put the transcript in the client's private folder.
+2. Write `case-frame.json` from the transcript (and any prior Event Horizon report): parties, timeline, end in mind, counts with typed-unknown probabilities, damages model, costs, anticipated defense moves (statecraft move names from `arbiter/moves.py`), insurance or coverage test, open questions. Mark stated values; everything else renders `INFERRED`.
+3. Run the pipeline with the client logo. Review the PDF pages for layout.
+4. Re-run after editing the frame; the run is deterministic for a given seed.
+
+**Rules.** `pipeline/catala/ftca.catala_en` is the rule text; `arbiter/rules_ftca.py` mirrors it and `tests/test_catala_conformance.py` checks they agree on every input combination. Overrides are transitive, matching Catala's exception trees. New jurisdictions or statutes get a new Catala file, a mirror module and a conformance test.
+
+**Report family.** `arbitration-report` (sections: valid case, event horizon, law to code, meaning space, moves and Lanchester, damages and settlement zone, sensitivity and preparation focus, coverage test) and `rebuttal-cards`, each HTML with base64 images and a weasyprint PDF, plus `results.json`.
+
+**Known limits.** Typed-unknown probabilities are analyst placeholders. The meaning-space lexicon is a keyword first pass. Lanchester capacities are placeholders. The government's defense cost is a soft upper bound on the settlement zone because DOJ attorneys are salaried.
+
+---
+
+## 13. What can actually be collected: the training-data limit
+
+The Grand Arbiter can only learn from what sessions actually collect. A recorded conversation about a dispute is far thinner than a court file, and how thin depends on who is talking to whom. The best-informed sessions come from parties who have gamed a case out with a trusted friend over a long time. A neutral hearing a case for the first time, which is the setting the Arbiter is meant to serve, gets much less. This limits both what any single report can claim and what a training corpus built from transcripts can teach.
+
+### 13.1 What a conversation tends to supply, and what it does not
+
+Conversations supply well:
+- **The end in mind**, in the party's own words, when asked directly.
+- **The story in order**: incidents, reports, responses. Usually relative times, not dates.
+- **The defenses the party fears**, especially when the listener plays the other side.
+- **The party's theory of the case**, including arguments a rule base would not generate on its own.
+
+Conversations supply poorly:
+- **Numbers.** Even coached speakers give few dollar figures and fewer probabilities.
+- **Exact sources.** People paraphrase the rules they rely on. They rarely quote them, cite them by number, or remember every required step.
+- **Dates and procedure.** Procedural history is often stated loosely or inconsistently.
+- **The other side.** One party is usually absent, so the opposing case is simulated by the listener or the analyst.
+- **Probabilities for the open questions** (the typed unknowns). These are almost always the analyst's.
+
+Consequence: in a one-party conversational intake, most quantities in a case frame come from outside the transcript (earlier sessions, documents, the analyst). The transcript gives the shape of the case, its end in mind and its fears. Treat it as a pointer to evidence, not as the evidence.
+
+Mechanical limits of transcripts:
+- **Diarization breaks sentences** in fast exchanges, splitting one speaker's sentence across turns. Join each speaker's turns before splitting sentences, and expect some broken units.
+- **Generic speaker labels and inconsistent spellings** of names. Normalize names in the frame and keep the variants.
+- **The listener steers.** Prompts shape what is said. Keep the prompts in the record and score only the party's sentences in the meaning-space trace.
+- **Statements of law by a party are claims, not rules.** This includes what a party was told by an AI assistant. They enter the frame as assertions to verify, never directly into the rule base.
+- **Emotion and profanity are signal** about what matters to the speaker. Keep them in the private transcript and out of shared outputs.
+
+### 13.2 Intake conditions
+
+Every case frame records one of these, and the report states it on the first page.
+
+| Condition | Who is speaking, to whom | What to expect |
+|---|---|---|
+| **Rehearsed among friends** | A party who has gamed the case out with the listener over time | Rich theory, fears, end in mind. Few numbers. One-sided. Depends on material outside the transcript |
+| **Prepared first hearing** | A party with documents, speaking to a neutral for the first time | Facts and documents, less theory. Numbers if asked |
+| **Cold first hearing** | A party with no preparation | Story and grievance. Little structure, few facts, almost no numbers |
+| **Two-sided** | Both parties, separately or together | The only condition that supports an arbitration recommendation without a simulated opponent |
+
+A report from a one-sided intake is a preparation tool for that party. It is not an arbitration between two.
+
+### 13.3 Provenance on every field
+
+Each field in a case frame carries one source tag. The report shows them; the simulation can weight by them.
+
+| Tag | Meaning |
+|---|---|
+| `stated` | Said by the party in this transcript |
+| `prior` | Said in an earlier session or report |
+| `document` | Read from a document (order, record, policy, claim form) |
+| `asserted-law` | A party's statement of law, unverified |
+| `inferred` | The analyst's estimate |
+
+A frame with mostly `inferred` and `prior` tags models the analyst's understanding, not the transcript. That is acceptable for preparation, and it must be said.
+
+### 13.4 What this means for training and backtesting
+
+- **The training distribution must match the use distribution.** If the Arbiter is trained on rehearsed, document-rich intakes and then used on cold first hearings, it will be overconfident. Tag every training and test case with its intake condition and report accuracy per condition.
+- **Measure the transcript's own contribution.** For each case, build two frames: one from everything available, one from the transcript alone. Score both. The gap is how much the answer depends on preparation the Arbiter will not usually get.
+- **Court records are a different modality.** Backtests on filings and opinions (section 7) test the rule and simulation layers. They do not test intake. Intake has to be tested on real conversations, collected with consent.
+- **Consent and privacy limit the corpus.** Dispute transcripts are sensitive and often privileged. A usable corpus will be small, skewed toward people willing to share, and mostly one-sided. Say so in every published result.
+- **Two-sided data is scarce and the most valuable.** Prioritize collecting both parties' accounts of the same dispute, even in small numbers.
+
+### 13.5 Changes to the session
+
+- Ask the end-in-mind question early.
+- Ask for dates and documents directly: "What is the date? Which document shows it? Who has it?"
+- Ask for one number per claim before moving on, and accept a rough one.
+- Keep the role play: having the listener argue the other side draws out the defenses a party fears most. It is a good source of P4 moves.
+- End with a checklist read back to the party: claims, sources, dates, numbers. Whatever is missing becomes the report's open questions.
+- For a cold first hearing, use a shorter frame: parties, timeline, end in mind, documents held, one number per claim. Leave the rest to a second session.
+
+### 13.6 Pipeline changes (planned)
+
+- Add `intake.condition` and per-field `source` tags to the case-frame schema, and print both in the report header.
+- Lower the weight of `inferred` and `asserted-law` inputs in the sensitivity ranking, so the report points at what most needs a document.
+- Report how many sentences were broken across speaker turns.
+
+---
+
+## 14. Among friends: the Book of Job
+
+The Book of Job is the oldest long account of a man arguing his case, with friends, and asking for an arbiter. It frames both why this method exists and the limits it must keep. Quotations are from the King James Version.
+
+### 14.1 Gaming out a case among friends is healthy
+
+When Job's friends heard of his trouble they came to him, and "they sat down with him upon the ground seven days and seven nights, and none spake a word unto him: for they saw that his grief was very great" (Job 2:13). Then they talked it through with him, at length, and argued.
+
+That is what a rehearsed session is: friends sitting with someone who believes he was wronged, and helping him say his case out loud. Job wanted exactly this kind of hearing: "Surely I would speak to the Almighty, and I desire to reason with God" (13:3), and "Behold now, I have ordered my cause; I know that I shall be justified" (13:18). Ordering one's cause in the company of friends is a natural, healthy thing to do. The method should welcome it, and the guiding question ("Isn't it nice when your friend says you have a valid case, no matter how petty it is?") is its modern form.
+
+### 14.2 The friend's verdict is not the tribunal's
+
+Job's friends were wrong. They reasoned from a fixed rule (suffering proves fault) to a verdict about Job, and at the end they are told, "ye have not spoken of me the thing that is right" (42:7). The friends meant well and still misjudged the case, because they were sure they knew the rule and how it applied.
+
+Consequences for the method:
+- A rehearsed session is biased toward the speaker, and the listener's agreement is not evidence. Simulate the other side honestly, and say when it is only simulated (section 13.2).
+- Do not reason from a single rule to a verdict. Keep the typed unknowns open and report distributions.
+- The story ends with Job praying for his friends (42:10). The relationship outlasts the argument. Protect it: the report is a gift between friends, not a weapon between them.
+
+### 14.3 The daysman
+
+Job names what he lacks: "Neither is there any daysman betwixt us, that might lay his hand upon us both" (9:33). A daysman is an umpire who can put a hand on both parties. This is the role of the Grand Arbiter: a neutral who stands between the parties and is trusted by both. It follows that an arbitration recommendation needs both sides (the two-sided condition in 13.2). Hearing only one party, the system can help that party prepare. It cannot be the daysman.
+
+### 14.4 "Where wast thou?" (Job 38 and 39)
+
+When the answer comes, it is a list of questions no one in the conversation can answer. Chapter 38 asks about the structure of the world: "Where wast thou when I laid the foundations of the earth? declare, if thou hast understanding" (38:4); "Knowest thou the ordinances of heaven? canst thou set the dominion thereof in the earth?" (38:33). Chapter 39 turns to living things whose timing and behavior no person controls: "Knowest thou the time when the wild goats of the rock bring forth? or canst thou mark when the hinds do calve? Canst thou number the months that they fulfil?" (39:1-2), then the wild ass, the wild ox, the ostrich, the horse and the hawk.
+
+The two chapters map onto the two layers of this method:
+
+| Job | The method | The humility it requires |
+|---|---|---|
+| Chapter 38: foundations, measures, the ordinances of heaven | The rule layer (P2). Statutes, regulations, precedent: the "laws of physics" of a case | We did not write these laws. A Catala file is a reading of them, which can be wrong, and must be reviewed and kept current |
+| Chapter 39: animals whose seasons and ways no one can number | The stochastic layer (P3 to P5). Judges, parties, witnesses, juries, settlement behavior: human nature and behavioral economics | We cannot number the months. We sample from distributions we estimate, and we were not there when they were set |
+
+In the language of a stochastic differential equation, `dX = μ dt + σ dW`, we can try to estimate the drift `μ` (how a type of case tends to move) and the size of the noise `σ`. We do not author the noise term `dW`. Human behavior is the noise term. The pipeline's Monte Carlo runs are an honest admission of this: they say "across many possible worlds, here is the spread", not "here is what will happen".
+
+Design rules that follow:
+- Every probability is shown with its source tag and, where it is inferred, a badge.
+- Every report states what the model cannot know, next to what it computed.
+- Calibration against real outcomes (section 7) is the only way to earn confidence in the stochastic layer. Until then, the layer is a structured guess.
+- The goal is not to answer from the whirlwind. It is to sit with a friend, order the cause, and know the limits of what anyone in the room can know.

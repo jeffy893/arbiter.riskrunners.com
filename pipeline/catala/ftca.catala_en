@@ -1,0 +1,223 @@
+# Federal Tort Claims Act: screening rules for one count
+
+This file is stage P2 of the Grand Arbiter pipeline (see `.kiro/context.md`).
+It encodes the general-case-with-exceptions structure of the FTCA screening
+questions. It does not decide open-textured questions such as whether a
+directive is mandatory. Those arrive as boolean inputs, and the Python
+pipeline samples them from probabilities (`pipeline/arbiter/rules_ftca.py`
+mirrors this file and is checked against it).
+
+This is a research encoding by a non-lawyer. It is not legal advice, and it
+has not been reviewed by an attorney. Status: DRAFT.
+
+## 28 U.S.C. § 1346(b)(1): the grant of jurisdiction
+
+The United States is liable for the negligent or wrongful act of an employee
+acting within the scope of employment, where a private person would be liable
+under the law of the place where the act occurred.
+
+## 28 U.S.C. § 2675(a): exhaustion
+
+An action may not be started unless the claim was first presented to the
+agency and finally denied.
+
+```catala
+declaration scope CountScreen:
+  input private_person_analog content boolean
+  input presented_to_agency content boolean
+  input conduct_involves_judgment content boolean
+  input directive_prescribes_course content boolean
+  input judgment_policy_grounded content boolean
+  input arises_out_of_listed_tort content boolean
+  input independent_duty content boolean
+  output cognizable content boolean
+  output discretionary_bar content boolean
+  output intentional_tort_bar content boolean
+  output survives content boolean
+
+scope CountScreen:
+  definition cognizable equals
+    private_person_analog and presented_to_agency
+```
+
+## 28 U.S.C. § 2680(a): the discretionary function exception
+
+The Act does not apply to a claim based on the exercise or failure to
+exercise a discretionary function. The Supreme Court's two-part test
+(Berkovitz v. United States, 1988; United States v. Gaubert, 1991): the
+conduct must involve an element of judgment or choice, and the judgment must
+be of the kind the exception was designed to shield, grounded in policy.
+When a federal statute, regulation or policy specifically prescribes a course
+of action, there is no judgment to protect.
+
+```catala
+scope CountScreen:
+  label df_base
+  definition discretionary_bar equals false
+
+  label df_applies
+  exception df_base
+  definition discretionary_bar under condition
+    conduct_involves_judgment and judgment_policy_grounded
+  consequence equals true
+
+  exception df_applies
+  definition discretionary_bar under condition
+    directive_prescribes_course
+  consequence equals false
+```
+
+## 28 U.S.C. § 2680(h): the intentional tort exception
+
+The Act does not apply to a claim arising out of assault, battery, false
+imprisonment, false arrest, malicious prosecution, abuse of process, libel,
+slander, misrepresentation, deceit, or interference with contract rights.
+Sheridan v. United States (1988): a claim can proceed when the government's
+negligence breached a duty that exists independently of the employment
+relationship with the person who committed the intentional tort.
+
+```catala
+scope CountScreen:
+  label it_base
+  definition intentional_tort_bar equals false
+
+  label it_applies
+  exception it_base
+  definition intentional_tort_bar under condition
+    arises_out_of_listed_tort
+  consequence equals true
+
+  exception it_applies
+  definition intentional_tort_bar under condition
+    independent_duty
+  consequence equals false
+```
+
+## Result
+
+```catala
+scope CountScreen:
+  definition survives equals
+    cognizable and (not discretionary_bar) and (not intentional_tort_bar)
+```
+
+# Damages
+
+## 28 U.S.C. § 2674 and § 2675(b)
+
+The United States is liable in the same manner as a private individual, but
+not for punitive damages or prejudgment interest. The amount sued for cannot
+exceed the amount of the administrative claim unless it rests on newly
+discovered evidence or intervening facts.
+
+## State law: comparative fault and several liability
+
+The FTCA takes liability rules from the law of the place (§ 1346(b)(1)).
+Where that state makes each defendant's liability several only, in proportion
+to its percentage of fault, the recoverable amount is apportioned by the
+government's share. States differ: check the rule for the place before using
+this scope.
+
+```catala
+declaration scope Recovery:
+  input compensatory_damages content money
+  input government_fault_share content decimal
+  input sum_certain content money
+  input newly_discovered_evidence content boolean
+  internal apportioned content money
+  output recoverable content money
+  output capped content boolean
+
+scope Recovery:
+  definition apportioned equals
+    compensatory_damages * government_fault_share
+
+  label cap_base
+  definition recoverable equals apportioned
+
+  exception cap_base
+  definition recoverable under condition
+    apportioned > sum_certain and not newly_discovered_evidence
+  consequence equals sum_certain
+
+  definition capped equals
+    apportioned > sum_certain and not newly_discovered_evidence
+```
+
+# Test scopes
+
+Run with `catala interpret --scope=<Name> pipeline/catala/ftca.catala_en`.
+
+```catala
+declaration scope TestDirectiveDefeatsDiscretion:
+  output result content CountScreen
+
+scope TestDirectiveDefeatsDiscretion:
+  definition result equals
+    output of CountScreen with {
+      -- private_person_analog: true
+      -- presented_to_agency: true
+      -- conduct_involves_judgment: true
+      -- directive_prescribes_course: true
+      -- judgment_policy_grounded: true
+      -- arises_out_of_listed_tort: false
+      -- independent_duty: false
+    }
+
+declaration scope TestPolicyJudgmentBars:
+  output result content CountScreen
+
+scope TestPolicyJudgmentBars:
+  definition result equals
+    output of CountScreen with {
+      -- private_person_analog: true
+      -- presented_to_agency: true
+      -- conduct_involves_judgment: true
+      -- directive_prescribes_course: false
+      -- judgment_policy_grounded: true
+      -- arises_out_of_listed_tort: false
+      -- independent_duty: false
+    }
+
+declaration scope TestSheridan:
+  output result content CountScreen
+
+scope TestSheridan:
+  definition result equals
+    output of CountScreen with {
+      -- private_person_analog: true
+      -- presented_to_agency: true
+      -- conduct_involves_judgment: false
+      -- directive_prescribes_course: false
+      -- judgment_policy_grounded: false
+      -- arises_out_of_listed_tort: true
+      -- independent_duty: true
+    }
+
+declaration scope TestUnexhausted:
+  output result content CountScreen
+
+scope TestUnexhausted:
+  definition result equals
+    output of CountScreen with {
+      -- private_person_analog: true
+      -- presented_to_agency: false
+      -- conduct_involves_judgment: false
+      -- directive_prescribes_course: false
+      -- judgment_policy_grounded: false
+      -- arises_out_of_listed_tort: false
+      -- independent_duty: false
+    }
+
+declaration scope TestCap:
+  output result content Recovery
+
+scope TestCap:
+  definition result equals
+    output of Recovery with {
+      -- compensatory_damages: $1,200,000
+      -- government_fault_share: 0.75
+      -- sum_certain: $750,000
+      -- newly_discovered_evidence: false
+    }
+```

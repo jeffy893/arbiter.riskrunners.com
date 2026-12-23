@@ -2,3 +2,10 @@
 .DS_Store
 # Client sessions and personal recordings
 sessions/
+# Python and Catala build output
+__pycache__/
+*.pyc
+_build/
+# Never commit case data
+**/case-frame.json
+!pipeline/examples/sample-case/case-frame.json
